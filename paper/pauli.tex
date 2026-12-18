@@ -1,0 +1,175 @@
+
+\section{Binary Pauli lists at a radius-dependent temperature}\label{p1}
+Independent coefficient errors can themselves supply a useful probe. This argument does not search for an order parameter. It compares two samples conditional on the same noisy report. The reference sample satisfies all physical constraints on sign assignments even when the preferred signs are inconsistent.
+
+\begin{mainthm}[Constant-mode pairing]\label{E}
+For each four-dimensional periodic commuting binary Pauli penalty list $H$, allowing frustration, and rational $r>0$, there is a computable finite $\beta_0(H,r)$ such that one algorithm separates the full-ball robust promises at each $\beta\ge\beta_0(H,r)$. The same rule applies to bounded local functions of the commuting pool when the independent sign probes (P1) are available. Its answer uses neither $r$ nor $\beta$.
+\end{mainthm}
+
+Use a common finite cell and the incidence convention of Section~\ref{r2}, changing energy units if necessary. The decision also works if the premise holds at every sufficiently low positive temperature with the same radius. Only the storage witness needs the temperature bound. The converse at the center will be on an infinite subsequence, enough to contradict robust storage.
+
+\subsection{Noisy reports remove the sign obstruction}\label{p2}
+
+Let \(s_i\in\{1,-1\}\) range over the measured pool signs, including all translates, and let \(s\) have its actual joint Gibbs law. Suppose the exponent \(-\beta H\) can be perturbed by
+\[
+                       \beta \delta \sum_i y_i s_i,\qquad y_i=\pm1       \tag{P1}
+\]
+up to a scalar, independently for every occurrence, with fixed effective \(\delta>0\) in physical units. For a list of penalties \(J_i(1-s_i)/2\), use coefficient changes \(2\delta y_i\) and take \(2\delta\) times the maximal per-site number of occurrences strictly less than \(r\). Decrease \(\delta\) also below one quarter of any nonzero strength if desired. Redundant signs, opposite signs, multi-qubit sites and dependent measurements are allowed. A site of the input is a tensor of binary qubits and the pool Pauli vectors are periodic. For the local-functions version we require (P1) as independent probes, for example by the presence of individual penalty occurrences. The other terms are bounded finite-stencil functions of the same pool, and need not themselves be positive or linear. Constant signs may be omitted. Use periods grouped into a fixed cubic unit cell so that the period variable \(L\) below counts cells. An infinite subsequence of compatible physical sizes suffices.
+
+Draw noisy reports \(Y_i\) of the original signs with independent conditional error
+\[
+                        q=(1+e^{2\beta\delta})^{-1}.
+\]
+The posterior given \(Y=y\) is precisely the Gibbs sign law for (P1), since the likelihood is proportional to \(e^{\beta\delta \sum y_i s_i}\). Draw two independent samples \(s,s'\) from this posterior, with the reports still random. Each sample individually, paired with the reports, has the original joint experiment's law. On any \(k\) specified checks the probability of disagreement on all of them satisfies
+\[
+                 {\Pr}(s_i\ne s'_i\text{ on the set})\le(2\sqrt q)^k .    \tag{P2}
+\]
+Indeed at each disagreement one of the samples must differ from its report. For each of \(2^k\) assignments of these errors to the two samples use Cauchy--Schwarz on the corresponding two events. Their marginal probabilities multiply to \(q^k\). No independence between the two error sets is needed.
+
+Use a bounded-degree graph of fixed finite range on occurrences. Include edges between occurrences at a common site or neighboring cells, and all pairs in each translated relation specified in Section~\ref{p3}. With degree bound \(\Delta\ge2\), the number of connected sets of \(k\) checks is at most \(C L^4 \Delta^{2k}\) by tree walks. Require
+\[
+                           2\Delta^2\sqrt q < e^{-2}.                  \tag{P3}
+\]
+This is the promised effective threshold, for example any rational \(\beta_0\) with \(2\Delta^2 e^{-\beta_0\delta}<e^{-2}\) suffices. Use the event that the difference contains a connected set of \(k=\lceil\alpha L\rceil\) checks, for a sufficiently small fixed \(\alpha>0\). By (P2) its probability is exponentially small. Averaging first over the reports and the second sample shows that some allowed probe \(y\) and \emph{physically realizable} reference \(s'\) have exponentially small probability of this event for the actual posterior sample \(s\). This can be done independently at every side. The reports themselves would not be a legitimate reference in general. Nothing here requires finding or naming a periodic ground state. The averaging is a proof of existence of a member of the ball, sufficient to contradict a universal loss assertion.
+
+This elementary argument works for arbitrary interacting priors, including an arbitrary distribution of commuting binary measurements, as soon as (P1) is allowed.
+
+\subsection{The test}\label{p3}
+
+Over \(R=\mathbb F_2[X_1^{\pm1},\ldots,X_4^{\pm1}]\) write \(P\) for the free module of physical Pauli vectors with the nonsingular exchange matrix \(\Lambda\). The star is transpose and inversion of shifts. Let \(D:E\to P\) have the pool generators as columns, so \(D^*\Lambda D=0\). Scalar phases disappear in these equations. Compute columns \(R_1\) generating \(\ker D\) and put
+\[
+     J=\ker(R_1^*:E\longrightarrow E'),\qquad
+     \epsilon=D^*\Lambda:P\longrightarrow J.
+\]
+In the first formula \(E'\) has the relation slots as basis. Thus \(J\) consists of compact binary sign changes obeying all translated compact relations. Include their finite generating stencils in the graph of Section~\ref{p2}. Find a finite free presentation and lift
+\[
+              G\xrightarrow{d} F\xrightarrow{\pi}J\longrightarrow0,
+                  \qquad \pi A=\epsilon,\quad A:P\to F .              \tag{P4}
+\]
+
+When viewing \(\pi\) as a matrix into \(E\), keep in mind that the inclusion \(J\hookrightarrow E\) need not stay injective after imposing periods. We give the finite procedure below. At side \(L\) use the quotient by \(X_i^L-1\) for each \(i\), denoted by subscripts. The virtual kernel and its symplectic orthogonal in the actual finite Pauli vector space are
+\[
+ W_L=\{p:A_L p\in{\rm im}\,d_L\},\qquad
+ V_L=W_L^\perp=\Lambda A_L^*\ker d_L^* .                              \tag{P5}
+\]
+The last identity is finite linear algebra, since orthogonality to \(\ker d_L^*\) is membership in \({\rm im}\,d_L\) with the ordinary coordinate dot product. \(W_L\) centralizes every periodic check, by the evaluation of (P4). Also \({\rm im}\,D_L\subset W_L\), since \(AD\) already has columns in \({\rm im}\,d\) before reduction. Thus \(V_L\) centralizes the checks too.
+
+\emph{Algorithm.} Evaluate just the right hand side of (P5) at all \(X_i=1\), by ordinary finite binary matrices. If its symplectic pairing is nonzero answer YES. Otherwise answer NO. This does not call a physical finite-volume simulation at side 1, which might even have collapsed terms. We now prove the three assertions needed for the rule.
+
+\begin{lem}[Effective Laurent calculations]\label{syzygy}
+Kernels of finite matrices over $R$, generators for their relations, membership in images and lifts of image columns are computable.
+\end{lem}
+\begin{proof}
+
+Replace negative shifts by four extra variables with the relations \(X_iY_i+1\). For a matrix image in a free module use its polynomial columns and these relations times every target unit vector. Order monomials with component labels first by total degree, then lexicographically, breaking ties by component. For a list of generators use ordinary leading-term reduction (divisibility requires the same component). For two leaders on the same component, shift each to their least common multiple and add. If reduction leaves a nonzero remainder append it. Iterate until all pairs reduce to zero. Termination follows because each new leader is divisible by no previous one, and an infinite list in a fixed number of nonnegative coordinates has an infinite coordinatewise nondecreasing subsequence. For the latter fact take a constant infinite subsequence or a strictly increasing one for the first coordinate and repeat for each successive coordinate, after fixing the component.
+
+For completeness the zero reductions certify that every element of the span reduces to zero. In a representation by monomial multiples, if highest terms cancel, replace a canceling pair using its shifted reduction, which uses only strictly lower terms. Reducing the number of highest terms and then their ordered value terminates by the well-order. This proves the leading-term criterion and also gives generators of relations. Record the pair differences with their reductions as relations on the final list. The same cancellation applied to a representation of zero expresses it in those relations. Keep expressions of the final generators in the original generators, retaining all original columns (zero columns give free kernel generators). Mapping relations back gives generators of the original polynomial kernel. For Laurent kernels, project these relations to the matrix-column coordinates and substitute \(Y_i=X_i^{-1}\). Indeed a Laurent relation lifts to a polynomial relation by adding multiples of the auxiliary \(X_iY_i+1\) columns, since eliminating \(X_iY_i\) reduces each monomial to its unique Laurent representative. Thus reduction tests membership and keeping the original coefficient expressions gives a preimage.
+\end{proof}
+\subsection{A nonzero pairing suffices at the noisy probe}\label{p4}
+
+\begin{lem}[Storage witness on odd sides]\label{preader}
+If the constant pairing is nonzero and (P3) holds, then for each sufficiently large odd side some probe in the coefficient ball gives fidelity $1-o(1)$ through every polynomial horizon.
+\end{lem}
+\begin{proof}
+At each side the allowed sign assignments are an affine space with difference group \({\rm im}\,\epsilon_L\) \emph{evaluated in \(E_L\)}, and all sectors have equal rank. Indeed any one actual sector fixes the scalar phases of relations, which every other sector must match. Orthogonality to the torus relation space \(\ker D_L\) is precisely this evaluated image, and physical Paulis realize every such change. The Gibbs matrix at the probe is scalar within each sector. Use binary differences from the realizable \(s'\) of Section~\ref{p2}.
+
+For each small connected component of a difference record, lift it in a box and put zero elsewhere on the infinite lattice. The result belongs to \(J\), because each translated relation seeing a nonzero entry sees just this component and the full relation lifts in that neighborhood. Sum the component classes in \(J/(X_i^L-1)_iJ=F_L/{\rm im}\,d_L\). Call the answer \(v(s)\). The lift is unique up to a period shift and hence unambiguous in this quotient. If a Pauli \(p\) of small ball support takes a good sector to a good sector,
+\[
+                         v(s_{\rm new})-v(s)= [A_L p].                \tag{P6}
+\]
+All components not touched cancel, while the components that change on either side of the edit fit together with it in a single lifted box. There the difference of the evaluations on all generators is exactly the evaluation of the lifted Pauli. Since the inclusion into \(E\) on the infinite lattice is injective this proves (P6). Take graph mass cutoff \(\alpha L\) and edit diameter at most \(\alpha L\) with \(\alpha\) sufficiently small to accommodate the graph range, the checks and the lifting margins. There is no need to realize the individual components by physical errors.
+
+For precision let $R_*$ dominate the relation and graph diameters and the support diameters of checks. A good component has diameter at most $R_*\alpha L$. In comparing endpoints of one or two ball edits, mark each endpoint component meeting the $R_*$ enlargement of the edit support. All changes of components, including mergers, are among these. For two balls of diameter $\alpha L$, each affected region lies within $(2R_*+3)\alpha L+2R_*$ of its center. If these enlargements with an extra relation margin touch, lift their union into one box, possible for sufficiently small $\alpha$. Otherwise the two comparisons lift separately. Components missing both enlargements are identical. In the two disjoint boxes evaluate the restricted physical errors in the infinite module before reducing, and add the results. This proves (P6) for the two-ball comparison even if the intermediate sector itself has a large component.
+
+For two anticommuting representatives in \(V_L\) use their Hermitian Pauli pair in each joint sector. Their sign changes under transport along good edges are consistent, by (P6), since the product label on a loop belongs to \(W_L\). Explicitly choose a root in each graph component and propagate signs along any path, allowing also the edges with two small edit balls just described. At a nonsource sector reachable by one small edit extend the observables by transport. Two possible choices differ by the good-to-good two-ball comparison. On the remaining sectors read the maximally mixed state. This is a unital CP qubit reader in the observable picture. On a regular sector the two anticommuting involutions give a full qubit algebra, by pairing opposite eigenspaces. Its three Pauli images have trace zero in each sector. The source commutator identity (R6) follows by expanding an arbitrary supported operator in physical Paulis. The write \(2\sqrt{\sigma}\Psi(\cdot)\sqrt{\sigma}\) has the exact thermal mean and is trace preserving. The stationary contraction and tail estimate of Section~\ref{r6} give overlap \(1-o(1)\) through every polynomial horizon, since the exceptional source probability is exponentially small. The common commuting contact of Lemma~\ref{contact} applies. Therefore if \(V_L\) has nonzero pairing on infinitely many sides, NO cannot hold.
+
+A pair at constant mode gives such a pair on \emph{every odd side} by repeating its entries. The equations are constant-mode equations and the commutator is multiplied by the odd volume. This is the storage witness needed by the algorithm.
+\end{proof}
+\subsection{In four dimensions all other obstructions can be avoided}\label{p5}
+
+\begin{lem}[Avoiding extra characters in four dimensions]\label{drop}
+If the pairing at $1$ vanishes, $V_L\subset W_L$ on infinitely many odd prime sides.
+\end{lem}
+\begin{proof}
+Continue (P4) one step to the left by columns \(d_2\) generating \(\ker d\). In the free complex
+\[
+  \cdots\longrightarrow G_2\xrightarrow{d_2}G
+    \xrightarrow d F\xrightarrow{\pi} E\xrightarrow{R_1^*}E'
+\]
+
+continue the resolution one more step by a free cover of $\ker d_2$, and repeat as needed by Lemma~\ref{syzygy}. Regard $E'$ as degree zero, resolving the cokernel there. We claim that the locus on which $d_2$ drops rank is finite in the algebraic torus. Extend scalars to the algebraic closure of the binary field. Exactness persists by a vector-space basis expansion.
+
+For any prime with positive transcendence degree choose a maximal algebraically independent subset of the four coordinates modulo the prime. Invert the nonzero polynomials in these chosen variables. This gives a Laurent ring $S=K[T_1^{\pm1},\ldots,T_r^{\pm1}]$ over a rational function field, with $r\le3$. The localized quotient $E_0$ is a finite extension field of $K$, since the remaining invertible coordinates are algebraic. Localization preserves exactness by clearing denominators.
+
+There is a free resolution of $E_0$ over $S$ of length $r$. On $S\otimes_K E_0$ take the commuting operators $T_i-M_i$ where $M_i$ multiplies by the corresponding residue coordinate. Each operator is injective modulo its predecessors by the highest power of the next variable. Quotienting substitutes $M_i$ for $T_i$, by telescoping positive and negative powers. For detail, start with the degree-zero free module and at step $i$ take a second copy shifted up one degree, mapping into the old copy by $T_i-M_i$. The differential on pairs is $(x,y)\mapsto(\partial x+(T_i-M_i)y,\partial y)$. For a cycle in positive degree, the shifted coordinate is a boundary in the old complex, using injectivity on degree-zero homology when necessary. Subtract a boundary to clear that coordinate, then clear the unshifted cycle by induction. Degree-zero homology is the stated quotient. This proves the resolution assertion.
+
+Tensor the two free resolutions and totalize. Augmentation in either direction computes the same homology. Indeed its kernel has exact rows in that direction by freeness of the other modules. In a cycle clear the term of highest complementary degree by subtracting a preimage boundary in its row, then descend. Every diagonal is finite. Surjectivity of the augmentation gives the homology isomorphism by lifting cycles and boundaries. Using the short resolution therefore shows that reduction of the original resolution to $E_0$ has zero homology in degree four. Neither adjacent rank can increase, and their sum at degree four is unchanged. Thus $d_2$ retains its generic rank.
+
+For the ideal of maximal generic-rank minors (the unit ideal at rank zero), this excludes every prime above it of positive transcendence degree. A proper nonprime ideal admits two strictly larger ideals obtained by adjoining separately two elements outside whose product lies inside. The product of the larger ideals is contained in the original. Iterate until prime leaves. An infinite binary tree would have an infinite branch and thus a strictly increasing chain, impossible by the leading-term argument of Lemma~\ref{syzygy} applied to the union ideal. Each prime leaf has algebraic coordinates, hence gives one point over the algebraic closure. Any point above the ideal lies above a leaf by primality. This proves finiteness also after inverted transposition.
+
+At a point \(z\) outside the drop set of \(d_2^*\), work locally at \(z\) over the algebraically closed coefficient field. The image of \(d_2^*\) splits as a free summand by a unit minor and elimination. In particular \(K=\ker d_2^*\) is a complementary free summand in the domain of \(d_2^*\). Generically \(d^*\) maps onto \(K\), and always into \(K\). Choose \(U\) with \(AD=dU\) and put \(B=A\Lambda A^*\). Then
+\[
+                   \pi B=D^* A^*=U^*d^* .
+\]
+Thus \(R_1^* U^*\) vanishes on \(K\), first over the fraction field and hence in the local ring. The map \(U^*|_K\) lifts through \(\pi\), by choosing preimages on a free basis, to a map \(N:K\to F\). Extend by zero on a complement in the domain of \(d_2^*\). From exactness at \(F\) we obtain a local factorization
+\[
+                              B=N d^*+d M                              \tag{P7}
+\]
+for some matrix \(M\). In particular \(B(z)\ker d^*(z)\subset{\rm im}\,d(z)\). This is enough for (P5) to be isotropic on these modes. In detail, for \(y\in\ker d_L^*\), the \(A_L\)-image of \(\Lambda A_L^* y\) is \(B_L y\). On every character where the inclusion holds it belongs to the image of \(d\). At \(z=1\) the same inclusion is equivalent to isotropy of the constant-mode test by ordinary orthogonality to \(\ker d^*(1)\).
+
+Take arbitrarily large odd primes \(L\) avoiding the orders of all nonidentity points in the finite drop set. This needs no effective prime bound for the decision. Each \(X_i^L-1\) is square-free, so after field extension the periodic module splits by simultaneous evaluation into precisely the characters with \(z_i^L=1\), by polynomial interpolation. If the constant test is isotropic we have \(B_L\ker d_L^*\subset{\rm im}\,d_L\) on all of them and thus over the binary field by linear elimination. Equations (P5) give \(V_L\subset W_L\). This is the desired infinite subsequence. The degree-four homology argument would leave a possible positive-dimensional rank-drop locus in five dimensions.
+\end{proof}
+\subsection{Isotropy forces loss}\label{p6}
+
+This argument works at any fixed finite positive temperature at the center. We need it only on the above subsequence. Let \(\Delta\) be averaging by Pauli conjugations over \(W_L\). Its range is the linear span of the Paulis in \(V_L\), by sign averaging. When \(V_L\subset W_L\) this range is commutative. We prove a polynomial comparison of the loss under this average with the onsite squared commutators. A mere coincidence of \emph{evaluated} syndromes does not suffice to generate the necessary comparison moves.
+
+\begin{lem}[Sparse comparison with hidden residuals]\label{sparse}
+At any fixed finite $\beta>0$ at the center, if $V_L\subset W_L$ then averaging by $W_L$ has commutative range and
+$\|O-\Delta O\|_\sigma^2\le L^C\mathcal G_\sigma(O)$
+for all sufficiently large such sides, with $C$ independent of $L$.
+\end{lem}
+\begin{proof}
+\emph{A positive expansion.} Write each commuting Boltzmann factor as \(sI+(e^{-\beta h}-sI)\), \(s=\frac12e^{-\beta\lambda_{\max}(h)}\). Expand the Gibbs state as a sum of positive unnormalized weights \(\tau_M\), leaving the original partition function in the denominator. The mask records which occurrences used the scalar. On any fixed simultaneous eigenvector the distribution of choices is independent over terms, with probability of a scalar at least \(\eta=\frac12e^{-\beta\sup\operatorname{osc}(h)}>0\). Here the supremum is finite. If an event has probability at most \(u\) in every such product law, the sum of its weights is bounded in operator order by \(u\sigma\). Call a finite sign pattern hidden at a translate if every occurrence using one of its affected checks has taken the scalar. This uses a fixed finite neighborhood for any fixed pattern. It is enough that the Hamiltonian be a sum of bounded local functions of the pool.
+
+\emph{Sparse words.} Over the fraction field, \({\rm im}\,\epsilon=J\), since the orthogonal of \(\ker D\) there is the image of the adjoint and \(\Lambda\) is invertible. Clear denominators for the finitely many \(c=\pi e\) on basis columns of \(F\). Use a common nonzero \(f\) with constant coefficient 1 after a monomial shift, choosing physical words \(v\) with \(\epsilon v=fc\). Put \(g_j=f^{2^j}\), \(b_j=1+g_j\). The physical vector \(v_j=f^{2^j-1}v\) has evaluated syndrome \(g_j c\), a fixed number of copies of \(c\) since the binary powers simply scale offsets. A word for \(v_{j+1}=g_j v_j\) concatenates a bounded number of translates of the preceding word. Each completed child has changed a bounded number of checks. Thus the peak number of changed checks is \(O(1+j)\) and the length is \(e^{O(1+j)}\), by induction. This is valid also with identifications modulo a period.
+
+For \(i<j\) use the word \(v_i+b_i v_j\), whose syndrome is \((1+b_i b_j)c\), with the same bounds. The residual consists of translates at \(2^i u+2^j v'\) for \(u,v'\) in a fixed nonzero digit list. For an empty list use \(v_0\) directly. Otherwise take \(i=a l,\ j=a h\), with \(2^a\) larger than twice the maximal digit norm plus one. Use \(l_0\le l<h\le\lfloor\log_{2^a}(L/C)\rfloor\). The offsets of all trials for the same column and center are distinct. Compare at the least different digit after padding by zeros, since a nonzero digit difference cannot vanish modulo the base in every coordinate. They are separated by at least \(2^{a l_0}\), and lie within \(L/8\) by choice of \(C\). Fix \(l_0\) so that hiding neighborhoods are disjoint. There are order \(\log^2 L\) independent trials for that translated column under each eigenvector law. Each trial hides all its residuals with probability at least a fixed positive power of \(\eta\), since the digit list is fixed. A union bound over all \(O(L^4)\) translated columns shows that with operator weight at least \(\sigma/2\) for large sides every column succeeds, meaning that the sum of those good weights dominates \(\sigma/2\). Trial independence across different columns is not required.
+
+In detail, let $m$ be the number of nonconstant digits, $a$ the chosen scale separation and $b$ an upper bound on the number of occurrences reading a translated copy of any column pattern. For one translated column the $\binom{J}{2}$ trials with $J=\lfloor\log_{2^a}(L/C)\rfloor-l_0+1$ use disjoint occurrence sets. Each needs at most $bm^2$ scalar choices. Conditional on a common eigenvector,
+\[
+ \Pr(\text{some column fails})\le
+ (\operatorname{rank}F)L^4(1-\eta^{bm^2})^{\binom{J}{2}}=o(1).
+\]
+For a monomial denominator use a trivial successful word, with no residuals. With nonempty digits $g_j=1+b_j$, so $g_i+b_i g_j=1+b_i b_j$ exactly. At depth $j+1$ at most $m+1$ completed children, each with at most $(m+1)|\operatorname{supp}c|$ altered signs, contribute to the current peak beyond the one active child. Thus the peak grows at most linearly with depth even when translated copies overlap. The same applies to $v_i+b_i v_j$.
+
+\emph{Two column lists.} For a good mask choose one successful word for each translated \(e\). Use the resulting vectors as the columns of a binary map \(r_M:F_L\to P_L\), generally not translation invariant. Then \(\pi u-\epsilon r_M u\) vanishes on every sign used by any retained occurrence. Use all coordinate columns of
+\[
+                            I+r_M A_L,\qquad r_M d_L .                 \tag{P8}
+\]
+Both sets of Pauli conjugations preserve the weight \(\tau_M\), by (P4). The binary span of their Pauli labels contains \(W_L\). Indeed if \(A_L p=d_L v\), add the two images of \(p,v\) in (P8) to obtain \(p\). The relation columns in (P8) are needed for this conclusion. Each column uses a bounded number of sparse words, hence has polynomial length and logarithmic peak. At each column location there are at most a fixed power of \(1+\log L\) possibilities for the words over all masks, since each call needs only two scale indices.
+
+\emph{Comparison.} In the \(\tau_M\) norm the conjugations by (P8) are commuting unitary involutions. In their joint eigenbasis a nontrivial character on \(W_L\) must be negative on some column. Hence
+\[
+ \|O-\Delta O\|_{\tau_M}^2\le \tfrac14\sum_{\rm columns}
+                                    \|[O,U_{\rm column}]\|_{\tau_M}^2 .
+\]
+
+Write $\mathcal U_z$ for the set of possible words at column location $z$ in the two lists. Each uses at most $a_1$ translated calls, a stencil constant, so $|\mathcal U_z|\le(1+J^2)^{a_1}$. For a fixed $z$ partition the good masks by their chosen word, and call the sum in class $U$ the weight $T_{z,U}$. Then $0\le T_{z,U}\le\sigma$ and
+\[
+ \tfrac12\|O-\Delta O\|_\sigma^2\le
+ \tfrac14\sum_z\sum_{U\in\mathcal U_z}\|[O,U]\|_{T_{z,U}}^2
+ \le \tfrac14\sum_z\sum_{U\in\mathcal U_z}\|[O,U]\|_\sigma^2 .
+\]
+The lower bound uses domination of $\sigma/2$ on every eigenvector. A column conjugation is an isometry in the corresponding mask norm because each retained term sees zero net change. Commuting conjugations therefore give the joint character estimate even if the columns themselves anticommute.
+
+For a word $U=u_\ell\cdots u_1$ of length $\ell$, put $P_j=u_j\cdots u_1$ with $P_0=I$. Its prefix changes at most $C_1(1+\log L)$ bounded local energies, since each changed sign affects boundedly many. In the common eigenbasis translation of the signs thus gives $P_j\sigma P_j^\dagger\le L^{C_2}\sigma$. The triangle inequality followed by Cauchy--Schwarz now gives
+\[
+ \|[O,U]\|_\sigma^2\le \ell\sum_{j=1}^\ell
+ \|[O,u_j]P_{j-1}\|_\sigma^2
+ \le C_3\ell^2 L^{C_2}\mathcal G_\sigma(O).
+\]
+There are $O(L^4)$ locations and $\ell$ is polynomially bounded. No count of masks multiplies this estimate. Finally the Pauli basis diagonalizes the conjugations and the surviving labels are precisely $V_L$, which commute by isotropy.
+\end{proof}
+
+Lemma~\ref{measure} at the center contradicts storage on the infinite subsequence of Lemma~\ref{drop}. The contact of Lemma~\ref{contact} exists there also for any fixed finite $\beta$. Together with Lemma~\ref{preader} this proves Theorem~\ref{E}. The rule concerns neither a fixed-temperature center problem nor an unspecified neighborhood of stability. For example, in a frustrated private-pair presentation a small signal in (P1) may require a very large $\beta$ for (P3). This is compatible with the scalar-bath distinction between joint satisfiability and possible frustration at the center \cite[Theorems F and G]{free}. Decreasing a promised radius can push the design threshold out of that regime.
+

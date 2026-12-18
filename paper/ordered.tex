@@ -1,0 +1,502 @@
+
+\section{The ordered four-dimensional template}
+\subsection{A class specified by finite interaction tables}\label{o2}
+
+We turn to Theorem~\ref{A}. The input describes the ordered switch by finite tables. Presentation includes the tensor slots, bases, supports and local factorizations, as for a list of checks. All changes of onsite coordinates can be algebraic unitaries. The finite tests below can use rational strict bounds with finite interval certificates. Exact identities can be imposed by the indicated constructors. Thus no infinite-volume test or recognition of a program is involved. Fix one rational $\beta$ and an upper bound on incident norms for the desired designs. Each listed term has norm at most one. The algorithm is also uniform in a supplied rational $\beta$ satisfying the tests below. In particular each fixed finite replication choice of the construction of Theorem~\ref{C} can be included this way. No single finite temperature or incidence bound is being claimed to accommodate arbitrarily many copies of a fixed-strength interaction at one site. Use finite products of the following blocks at one site. The tests are on the specified local matrices, prior to any thermal limit. For an exact input syntax one may use rational or real algebraic local matrices and rational estimates, and supply the decomposition by the slots and local table constructors as part of the list. Unshared effective Pauli coefficients can be given by the exact expressions of Section~\ref{o3}. The center is a sum over blocks. The probes can be chosen independently with a split of the budget. Perturbations and contacts may couple all blocks.
+
+\subsubsection{Rows, energies and scalar variables}\label{o2.1}
+
+Use the ordinary generators of \(\mathbb Z^4\), optionally also \(n e_1\) for arbitrary \(n\ge2\). Call this graph \(G_0\). Use \(G=G_0^2\), connecting distinct vertices within two steps, of degree \(\Delta\le60\). The extra displacement in Section~\ref{o2.3} can occur without adding it to \(G_0\).
+
+At each cell there are \(b\ge1\) classical bits \(s\in Q=\{\pm1\}^b\), private classical registers and independent finite bond registers. Here independent means product counting measure before applying the energies. There are \(m\) doubled face arrays \(A,B\) with qubits on each plaquette assigned to its base vertex. In each array the available rows are the edge stars \(a_e=X^A_e\) on incident faces and the cube boundaries \(b_c=Z^A_c,\ \bar b_c=Z^B_c\). These commute by the binary boundary identity. Put \(P(S)=(I+S)/2\).
+
+Use dimensionless rewards, i.e. contributions to \(-\beta H\), omitting global constants only where explicitly harmless. The basic tables are as follows.
+
+\begin{itemize}
+\item There is a nonnegative onsite table \(u(s)\), possibly zero, with arbitrary oscillation. Every positive-generator bond pays an equality reward for each bit. More generally use any nonnegative pair reward whose maximum is the same on every equal pair and whose loss at unequal colors is at least \(J\).
+\item For each array choose any Boolean function \(l:Q\to\{0,1\}\). On every cube take an ordinary connected cell box containing its anchor and all its face slots. Pay \(J_c P(b_c)\) if \(l\) is identically 1 there, \(J_c P(\bar b_c)\) if identically 0, and zero otherwise. On each edge use \(J_e P(a_e)\), always or only on such a homogeneous box. Here \(J_i\ge J>0\). The boxes can be any connected sets of bounded size with these inclusions. The row on an enabled box may equivalently be gated by constancy of a refinement of the Boolean partition, with the indicated choice of array. Require the sets for the cube and edge rows to include their usual base anchors.
+\item Allow the following classical energy tables in addition. Their dependence on \(s\) may have either sign and may differ between entries of the same table.
+\end{itemize}
+
+\subsubsection{General local tables and optional sharing}\label{o2.2}
+
+Each table centered at \(x\) has a private variable, arbitrary shared classical variables and a dependence on colors on a connected set \(D_x\) containing \(x\) in \(G_0\). Include the storage positions of its registers in \(D_x\). No private variable occurs as an argument of any other table. Its nonnegative reward \(R_x\), averaged \emph{after exponentiation} over its private variable only, satisfies the finite entrywise test
+\[
+       1-\rho\le {\mathbb E}_{\rm private}e^{R_x}/c_x\le1+\rho
+       \tag{O2}
+\]
+for a positive scalar \(c_x\). Require the remaining arguments in (O2) to be supported on a connected set \(D'_x\subset D_x\) containing \(x\). One can always take \(D'_x=D_x\). When all dependence on other sites is through shared bond variables used only by their two endpoints in \(G_0\), and the only color is \(s_x\), take \(D'_x=\{x\}\) by convention. Such variables are integrated on their bonds. Distinct tables use distinct private variables. Arbitrary weak many-spin tables of either sign fit by adding a constant in the unshared version. In the shared version use the actual nonnegative rewards including their constants.
+
+For \(k=1\) use these logical tables directly. For \(k>1\) distribute a cell of dimension \(d\) over the \(k\) sites \(x+j e_4,\ 0\le j<k\), using separate physical slots. In the replicated basis each color bit uses its \(X\) basis, where \(s\) is the \(Z\) sign. The other slots may use any fixed basis. Encode \(|v\rangle\) as \(|v,\ldots,v\rangle\). Lift each term by this isometry, zero on disagreement of any bundle in its declared support. Add energy \(+1\) per disagreeing bundle. With the first share as reference, the remaining strings minus it (bitwise XOR for binary strings, or cyclic differences on other registers) form the register \(w\). The logical expression is exactly
+\[
+ H=\sum_i h_i\prod_{x\in D_i}1_{w_x=0}+\sum_x1_{w_x\ne0}.
+ \tag{O3}
+\]
+Here \(h_i\) are the logical energies. If a reward is split into listed pieces, use the same gating support. The gate for a classical table is its entire \(D_x\). All tables commute. This transformation moves operators a bounded distance at each input.
+
+\subsubsection{Additional planar tables and the Pauli presentation}\label{o2.3}
+
+For \(k=1\) also allow the following alternative to (O2), in a binary block with ordinary \(G_0\). Use up to two independent sets of bond variables. After private averaging and division by a constant, each factor is
+\[
+        1+\sum_t p_t(s_x)\prod_{e\ {\rm used\ by}\ t} z_{e,t},
+ \qquad p_t(\pm)\ge0,\qquad \sum_t\max_s p_t(s)\le10^{-5}.       \tag{O4}
+\]
+The signs are independent, one per oriented bond and color, shared between its endpoints. The index \(t\) has horizontal status left, interior or right, vertical status bottom, interior or top. Nonblank ordinary ports are exactly the non-outward sides in the \(1,2\) plane. A match enforces the common transverse status and the forward pairs left--interior, interior--interior, interior--right or their vertical versions. Extra color equalities are unrestricted. A bottom row has one distinguished site strictly after its left end, enforced by horizontal before/at/after flags. From bottom left there is a separate port by \(n e_1\) to a distinguished site, with matching incoming type. Other long ports are absent. One can omit the long type entirely. These are restrictions on finite index sets and equality tensors. Nothing requires a deterministic update, an accepting state or exclusivity of the two sums. In particular both sums can contribute and have different preferences on different shapes.
+
+An unshared block can also be given by a commuting Pauli expansion of its logical tables with private pairs. For each signed Walsh occurrence \(\epsilon T\) take three commuting strings on a fresh pair and the base, with joint signs \(a,b',\epsilon ab'T\), the first two having rank-one joint sectors. Use equal dimensionless string reward \(v>0\), up to constants. The logical coefficients counted for the tests are the result of the exact pair sum in Section~\ref{o3}. This allows a list of individual normalized positive Pauli penalties even when their products include \(-I\). To keep the specification elementary use the common-denominator compiler of Section~\ref{o3}, or explicit certified identical expansions.
+
+\subsubsection{Numerical tests}\label{o2.4}
+
+Here and below intentionally loose constants give concrete sufficient tests. Let \(q=|Q|\). For \(k=1\) set \(l_0=u_0=1\). For \(k>1\) bound the total physical energy norms of logical rewards incident on a logical cell before gating by \(U\), and put
+\[
+ l_0=\frac1{16[2k(1+U)]^{k-1}},\qquad u_0=k\,k!+2,\qquad
+ \delta=10^{-10}l_0/u_0 .
+\]
+Use the same expression for \(\delta\) at \(k=1\). Take \(\beta\ge2\). In the following tests \(T\ge 10^6 q/\delta\) is a counting parameter, unrelated to any running time.
+
+For a wall (an unequal generator bond) use the union of the one-step \(G_0\) neighborhoods of its endpoints, size at most 22. For a mixed gated row or a defective enabled row use its box, including its anchor, also for always-enabled stars. Denote these sizes by \(c_i\), one type per bond or row at the origin. All logical supports used for gating must be connected in \(G_0\), with bond gates on the two endpoints, onsite gates on that site, and row gates on their boxes or connected subsets containing all slots and the anchor. For an ungated-in-color star its actual support suffices. In (O3) take as a bundle neighborhood the union of all declared supports containing the bundle, including itself, and bound its size by \(C\). Include any intermediate storage sites needed for the incident bond convention in (O2). Require
+\[
+ \begin{split}
+ &\sum_{i} 2 e^{-J}T^{c_i}+
+       \sum_{\text{tables (O2) at }0} \frac{2\rho}{1-\rho} T^{|D'_0|}
+       <1/20,\qquad \rho<1/4,\\
+ &k>1:\quad B=d^{k-1},\quad \nu=B e^{-\beta}<\beta^{1-k},\qquad
+     \nu T^C\,\prod_{\text{tables (O2) incident on }0}
+                 \frac{1+\rho}{1-\rho}<1/20 .                    \end{split}\tag{O5}
+\]
+In the second line the product can be used as a common upper bound at each marked bundle. In (O4) use no (O2) tables. These tests allow fixed support counts independent of the Euclidean length \(n\). All quantities in (O5) concern individual entries, degrees, finite supports or incidences of the input list.
+
+\subsection{Inclusion checks and the physical probe}\label{o3}
+
+\begin{lem}[Two presentations inside the template]\label{inclusion}
+For fixed sharing length, copy count and patch radius, the centers of Theorem~\ref{C} with sufficiently large design constants satisfy the template tests. The binary selector construction with one or two port alphabets, gated stars and the private-pair compiler described below also satisfies them.
+\end{lem}
+\begin{proof}
+In Section~\ref{b2} take \(b=m\), one color bit per array, its positive indicator as \(l\), the extra equality bond, and the common gate (O3). The sign reward is \(1+u_x\) in dimensionless units for each copy. With selectors and the private sign private to this factor, division by \(e\cosh 1\) gives (O2) with \(\rho\le d_T/D\), where \(d_T\) counts true tiles and \(D\) all selectors. Indeed a dummy averages to one and a true tile adds its sign times \(\tanh 1\) to one. The smaller support convention applies. No cancellation on failed pictures is needed. The physical share bases include the specified Bell basis on the data.
+
+For the design in Section~\ref{b10.3}, an upper bound $U$ uses the incidence count at unit strength. Fix $T$ from that bound. The geometric counts and the selector comparison there depend on supports and the fixed dimensionless sign reward, independently of the number $D$ of selectors. Thus after fixing the geometric and smallness targets, increase $D$ until both the selector test and the table term of (O5) hold with slack. The site dimension is now fixed. Increase $\beta$ until the bounds on $e^{-J}$ with $J=\beta$, $B e^{-\beta}$ and $B e^{-\beta}\beta^{k-1}$ hold, including every lower temperature requirement there. The sign reward is kept at one by using energy coefficient $1/\beta$. The remaining norm conditions are upper bounds on the perturbation strength, chosen last. These choices precede $n$. The four-dimensional geometric supports include the long bond. The argument works with the original disagreement sectors and the Bell coordinates on each data pair.
+
+For the other presentation use a binary array as in Section~\ref{b2.2}, gating stars too by homogeneity if desired. In the sign factor use the product of port variables on a true tile, replacing that product by a private sign on a mark when its prescribed spin condition fails. A dummy also uses a private sign. Two outputs use two independent such alphabets with separate selectors. Rational tables of the classical signs and commuting rows have a finite Walsh expansion. For each occurrence with sign $\epsilon$ use a fresh pair with the following three strings.
+
+The positive gadget is \(ZI,IZ,ZZT\), the negative one \(XX,ZZ,YYT\). The first two signs are independent on the pair and \((XX)(ZZ)=-YY\). The exact marginal follows by expanding in the two signs,
+\[
+ \sum_{a,b'=\pm1}e^{v(a+b'+\epsilon ab'T)}
+       =4\cosh^3 v(1+\epsilon T\tanh^3v).
+\]
+With integer common denominator \(M\) and repetition this gives reward \(\theta R\) for the logical rational table \(R\), \(\theta=M\,\operatorname{arctanh}(\tanh^3 v)\). The equality holds as an operator by simultaneous diagonalization, without independence of the base signs. Use normalized penalties \((I-P)/2\) for Pauli strings \(P\) and \(v=\beta/2\). Equivalently $g(I-P)$ at inverse temperature $b_*$ gives the same dimensionless energy for $\beta=2b_*g$. Choose the same fixed large rational \(\beta\) for both families. The number of repetitions, local dimension and norm incidence have fixed finite bounds for each chosen reduction. The original unnormalized strengths are not separate perturbation parameters.
+
+Here take a binary block per independent copy. The privately averaged factor for a real tile is \(1+\tanh(\theta)\prod z\), with the extra term zero when that mark uses the private sign. Average the selector as well. This gives (O4) with \(\sum\max p_t\le d_T/D<10^{-5}\). The two-output list has two such families at the same bit. The status and delimiter tests are exactly those of (O4), with overlap and update tests just extra colors. The radius-two boxes have size at most 625. One can take \(T=10^{18}\), since \(\theta\ge M(v-\log 2)\) and we can take \(v\ge10^6+2\). The estimate follows directly by writing the inverse hyperbolic tangent as \(\tfrac12\log[(e^{4v}+3)/(3e^{2v}+e^{-2v})]\). This also verifies (O5) for the gated stars of the Pauli list. Indeed take $D>10^5(d_T+1)$. Even $625\log(10^{18})+\log(10^4)$ is below $10^6$. The binary one-array row and bond count is at most twelve per anchor, and the extra selector factor costs only the second planar sum. Taking common denominators of the fixed finite tables only increases the available rewards.
+\end{proof}
+\emph{Physical probe.} For \(k=1\) add dimensionless reward \(\sum_{x,i} t_i s_{xi}\). For \(k>1\) flip the physical basis bit for bit \(i\) on each of the nonreference shares with dimensionless reward \(h>0\), and on the reference with reward \(t_i\), initially \(|t_i|<h^k\), \(0<h<1\). In coordinates (O3) the nonreference flips toggle their differences. The reference flip toggles all corresponding differences and multiplies by \(s_{xi}\). The probe commutes with every logical classical label and all data rows. It need not commute with the disagreement projectors. The physical cost per block is at most \(bk\max(h,\max_i|t_i|)/\beta\) for shared blocks and \(b\max_i |t_i|/\beta\) otherwise. We may take all these parameters rational. Only the longitudinal order-spin direction on the physical shares is used, including the last protected share. In the sign-blind algebra of Section~\ref{b1.1} a protected share forbids that basis flip. Leaving out even one forces even return parity in the probe calculation of Section~\ref{o7.1}. The slope lower bound, and hence the grid argument, then fails. There are no port fields, selector moves, single-array data fields or coefficient probes.
+
+\subsection{Exact positive weights for these probes}\label{o4}
+
+The next construction gives a classical counting problem for the relevant measured labels. It also retains a positive operator decomposition used on the loss side.
+
+\subsubsection{Row multiplicities and a basis change}\label{o4.1}
+
+For fixed \(s\), in each connected ordinary component of \(l=0\) choose a binary face assignment \(v\) on its slots solving
+\[
+        (\mathrm d v)_c=D_c,\qquad D_c=Z_c^A Z_c^B
+\]
+on all enabled zero-type cubes there, with signs written as binary values on the right. A global solution exists by the joint spectrum of the products \(Z^A_pZ^B_p\) on individual faces. Restriction gives the required solution since the whole check is in the component. Fix a deterministic solve using only that component and its equations. The controlled product of \(X_p^A X_p^B\) on the answer is an involution \(U_s\), since \(D\) is unchanged. It leaves stars unchanged. Conjugating by it replaces every enabled cube by the \(A\)-cube. Call the full \(A\) syndromes in these coordinates virtual syndromes. This applies also with (O3) and its probe. For compiled blocks first trace the private pairs for counting. In physical coordinates each virtual row sign is a function of \(s,D\) and the original rows, including on disabled rows. Thus its spectral projections commute even with the individual compiler terms.
+
+For either type of virtual syndrome use binary 1-chains on the ordinary or dual torus. They range independently over boundaries of 2-chains with constant multiplicity. Indeed face errors produce exactly these changes. A relation among the \(X\) rows and \(Z\) rows requires each product separately to be identity, with positive sign since the two types commute. Expanding the joint projectors and taking traces gives equal multiplicities on the annihilator of those relations, exactly the error image by binary linear algebra. The extra array contributes a constant. One can therefore count even subgraphs (cycles) first and finally condition on zero winding parities for each syndrome. On a box every cycle bounds by sweeping along coordinate axes. On a torus the same square moves reduce loops to four axis windings. This proves the criterion used for that conditioning. There is a precise positive extension for counting before the conditioning. Substitute the sign values in the scalar rewards and form the finite spectator matrices directly. A row table bounded only on its physical joint spectrum can be extended to all other local entries by clipping to its prescribed range. All norm bounds for the spectator expansion hold at fixed signs even for winding sectors, because the proof uses only these entry bounds. The extension agrees with the physical weight on the boundary groups. It requires no Hilbert-space sector with an impossible syndrome.
+
+\subsubsection{A positive mask for the shared probe}\label{o4.2}
+
+For unshared blocks use no mask. For shared blocks let \(H\) denote the physical center in (O3), and group the physical perturbation \(V\) by logical bundle. Write
+\[
+ R=e^{\beta H/2}e^{-\beta(H+V)}e^{\beta H/2}=\sum_S R[S]
+\]
+by the distinct anchors used in the ordered exponential. A coefficient is also the alternating finite difference setting subsets of the other fields to zero, hence Hermitian. If the summed norm at each anchor is at most \(\epsilon\), and the commuting interactions meeting one insertion have summed norm at most \(J_0\), then
+\[
+  R[\varnothing]=I,\qquad \|R[S]\|\le\lambda^{|S|},\qquad
+  \lambda=e^{\beta\epsilon e^{\beta J_0}}-1 .                     \tag{O6}
+\]
+Conjugations for times up to \(\beta/2\) use only incident commuting terms, giving the stated norm per insertion. Integrating the time simplex and summing multiplicities at each required anchor gives (O6). Coefficients factor for disjoint neighborhoods by interleaving the time integrals. The same proof works for arbitrary small bounded-range perturbations, with enlarged incidence neighborhoods.
+
+Take a Bernoulli parameter \(p>0\), a set \(M\) of marked anchors, and define
+\[
+ R_M=\sum_{S\subset M}p^{-|S|}R[S],\qquad
+ W_M=\frac{p^{|M|}(1-p)^{N-|M|}}{Z}
+             e^{-\beta H/2}R_M e^{-\beta H/2}.                       \tag{O7}
+\]
+The weights sum to \(\sigma\) by the inclusion probabilities. In the overlap graph of neighborhoods, of degree at most \(g\), \(R_M\) is a sum of products indexed by nonadjacent connected sets, with factors of norm at most \((\lambda/p)^j\) for size \(j\). Choose \(\epsilon\) so small that
+\[
+        \sum_{j\ge1}[(g+1)^2 2^{g+1}\lambda/p]^j<1/4.
+\]
+For clarity, for any allowed set \(A\) divide this sum-of-products operator on the right by the one for \(A-x\). The difference of the ratio from identity sums over connected sets through \(x\). For each such set delete its closed neighborhood from \(A-x\). Induction bounds the ordered product of inverse deletion ratios by \(2^{(g+1)j}\). The walk around a spanning tree gives at most \((g+1)^{2j}\) choices. Thus the ratio is within \(1/4\) of identity and both norms are below 2. Scaling the factors continuously from zero gives positive definiteness by Hermiticity and invertibility. The spectrum on each mask component of size \(j\) lies in \([2^{-j},2^j]\). This proves positivity without commuting overlapping insertions. 
+
+For the actual probes, \(R_M\) at fixed logical labels acts only on the \(w\)'s of \(M\), with diagonal controls elsewhere. In virtual coordinates it reads only the enabled rows, classical variables and incident agreements. In the diagonal count let \(D\) now denote the set with initial \(w\ne0\), distinct from the row signs \(D_c\). Relative to the perfect logical reward, disagreement can only remove nonnegative rewards and pays \(e^{-\beta}\) per site. After summing initial differences one can charge \(\nu\) per \(D\) and \(2p/(1-p)\) per \(M\), dropping a common \((1-p)^N\). This remains valid at overlaps. Mark the whole bundle neighborhood of each such center. There are no off-diagonal sign weights in this representation.
+
+\subsubsection{Classical factors}\label{o4.3}
+
+For a table (O2) not incident on \(M\cup D\), divide by \(c_x(1-\rho)\), then write it as one plus a nonnegative residual bounded by \(2\rho/(1-\rho)\). When selected mark \(D'_x\). At incident tables keep the variables and sum them with the positive diagonal in (O7), after bounding that diagonal by \(2^{|M|}\) for an upper estimate. The privately averaged cost after normalization is at most \((1+\rho)/(1-\rho)\), even on a removed reward since \(R_x\ge0\). Their full supports are already marked. Unused factors integrate to constants. If two nontrivial factors read the same variable their marked supports meet or are adjacent, including the bond convention. For masks all incidences of the insertion have been included. Thus separate connected marked components factor exactly. Take \(p\) computably small so that its contribution
+\[
+       [2p/(1-p)]T^C\prod_{\rm incident}(1+\rho)/(1-\rho)<1/20
+\]
+before choosing the fields in (O6).
+
+For (O4), expand once at each center and sum signs. Every chosen port must be paired, because an unpaired sign has mean zero. Each connected matched component has nonnegative weight bounded by the product of its local coefficient bounds. In the plane the ordinary status rules force a finite connected ordinary part to be a rectangle of both sides at least three. Runs end and neighboring rows copy column statuses. In a component with long ports choose the leftmost bottom start on one bottom row. The distinguished site of its own run must be supplied from the left. An earlier supplier contradicts extremality, and a later supplier before that site would be inside the run. Thus this rectangle uses its own long bond and has no other connection. This proves ordinary connectivity of every finite component even when the long jump is absent from \(G_0\).
+
+On a torus a component of \(j\) tiles with \(2j(n+1)<L\) lifts, by a tree followed by the circulation test on each remaining edge. Drop nonlifting components with a uniform exponentially small probability error at fixed input. Indeed at fixed colors deleting a specified complete component is allowed, with weight ratio bounded by its activity. The degree-six connected set count is at most \(100^j\) per root and the sum over tile choices at most \(10^{-5j}\). The same bound covers large lifting components if a size cutoff is used. In what follows use all embedded planar molecules that fit in a small coordinate chart, dropping others by the same estimate. A molecule occupies all its sites. Touching on a blank side imposes no condition. Even for the long port each used end is already internally paired, so there is no remote exclusion. This argument is independent of the program semantics and of any tie.
+
+\section{Pressure and the sizes of minority regions}
+\subsection{Computing phases without knowing their gaps}\label{o5}
+
+We use a Pirogov--Sinai truncation as in the contour method of \cite[Sections 3--4]{bbck}. We prove the estimates for the present graph, including the long generator, since the channel comparison needs a bound on the number of sites in a minority component.
+
+\subsubsection{Contours and their cost}\label{o5.1}
+
+Remove the maxima of the bond, row and onsite rewards. Write \(d_a\le1\) for the remaining weight of a site of color \(a\) from the onsite term, including the probe for \(k=1\). Its maximum is one. Other common factors never affect phase comparisons. Mark the supports of Section~\ref{o4}, the wall neighborhoods of Section~\ref{o2.4}, and the boxes of every mixed gated row and every defective enabled row. Record the virtual defect bit even on disabled rows. A row whose gate partition is mixed, or an enabled defect, pays at most \(e^{-J}\) relative to the ideal maximum, with at most two choices of sign. Every wall pays at most \(e^{-J}\). This remains an upper estimate at disagreements since removing a reward never raises the weight. If two \(G\)-neighbors differ, both are marked by a wall on the intervening path. Thus unmarked regions are constant in color, and \emph{every edge from a marked to an unmarked site has equal colors}.
+
+A contour has a connected marked support \(S\) in \(G\), its colors, its local choices and the adjacent region colors. All factor tests separate across nonadjacent supports. In more detail, any mixed connected box contains a generator wall, and every gated box rendered mixed by a wall must be included in that component. A box with a defective sign carries its own mark. These tests can be made within the support by requiring all implied marks there. For a box not so marked its perfect value is independent of the common gate value. The parity equations for the cycles separate since incident syndrome edges have anchors at ordinary distance at most two, also for dual edges. Across a boundary the adjacent site color is forced by the support. Consequently filling constant regions and inserting nonadjacent contours with matching boundaries is the inverse of the decomposition. For (O4) use the planar convention of Section~\ref{o4.3}. Treat non-small torus components separately below.
+
+Let \(w(\gamma)\) be the resulting raw contour weight, including onsite factors on \(S\) and no factors in its complementary regions. It is nonnegative. Choices can be summed for a fixed geometry and boundary. Write \(W(S)\) for an envelope including all possible markings and colors on \(S\), allowing also the large torus supports with all adjacent colors forced. Uniformly,
+\[
+               \sum_{S\ni x} e^{2|S|} W(S)\le\delta .                  \tag{O8}
+\]
+Here and in using this bound, sum over connected supports. To verify it, for \(|S|=j\) count \(q^j\) colors. A cover of \(S\) by marked objects has sum of their sizes at least \(j\). Charge \(T^{-j}\) and multiply each object's upper weight by \(T\) per covered site, allowing all subsets of anchored choices. Each anchor lies in \(S\). Inequalities (O5) and the choice of \(p\) bound the resulting product by \(e^{.2j}\), using \(1+x\le e^x\). This gives \(W(S)\le(q e^{.2}/T)^j\) outside (O4). A rooted tree encoded by a plane tree and neighbor indices gives at most \((4\Delta)^{j-1}\) sets.
+
+For (O4), at each site covered by planar choices their summed weight costs at most \(z=2\cdot10^{-5}+10^{-10}\), by allowing either or both selections. Choose the set of covered sites first and pay \(T^{-1}\) only at the others. This gives \(W(S)\le[2e^{.05}(z+T^{-1})]^j\), with \(z=0\) for \(j<9\). Here \(\Delta\le40,\ \delta=10^{-10}\). For \(j\ge9\) the sum is at most \((.051)^9/[160(1-.051)]\), using the same tree count. Smaller sizes contribute less than \(10^{-14}\). This verifies (O8) with the stated constants. The raw weights need no lower estimates.
+
+\subsubsection{The graph and the interior convention}\label{o5.2}
+
+For a finite connected \(S\) in the infinite graph let \(H(S)\) be \(S\) with all finite complementary components filled. Outside an ordinary box there is a connected infinite exterior. Each hole lies in the coordinate box spanned by \(S\), and
+\[
+                        |H(S)|\le |S|^4 .                             \tag{O9}
+\]
+Indeed for every coordinate of a hole site follow an ordinary ray in a different direction. It must hit \(S\), so that coordinate belongs to the corresponding projection of \(S\).
+
+For any complementary component of \(S\), its layer of vertices adjacent to \(S\) is connected in \(G\). Here is a useful proof. The edge cut between that component and its complement has connected sides. Partition cut edges by chains of common triangles. The indicator of each piece has zero mod-two sum on triangles. Every finitely supported such cochain on \(G\) is a gradient. Reduce two-step edges on triangles, and ordinary squares on their diagonals. The ordinary values integrate by path interchange. For a long generator, the discrepancy from that potential is constant under translation in a transverse direction by a long--short square. It vanishes far away by finite support and constancy of the potential outside a box. Hence it vanishes everywhere. A nonempty gradient contained in this cut must be the full cut since both sides are connected. A triangle touching the cut has two cut edges and their endpoints on the specified side coincide or are adjacent. This proves the assertion. The same proof works on the other side.
+
+Thus separated contours nest or have disjoint nonadjacent filled sets. For example a second support lies in one component of the first complement. If in a hole, the entire exterior of that hole is connected to infinity avoiding the second support, so its hull stays inside. For mutually exterior supports no filled hole can intersect the other hull, by connectedness and separation of the boundaries. Removing mutually exterior hulls from the exterior region leaves it connected, since paths can detour along the connected outside layers. The outside layers avoid other hulls. The argument also works with a fixed unmarked boundary layer.
+
+On a large torus call a support small if it fits in coordinate intervals of spans less than \(L/10\) in all directions. A small support and its holes lift to one chart with room for the generator steps, for sufficiently large \(L\) at fixed input. Use its outside as exterior. Its hull cannot enclose a non-small support. Two small intersecting or touching hulls can be compared in a common lifted chart. The same nesting and detour statements follow. A non-small connected support has size at least \(c_H L\) for a positive instance constant \(c_H\), by the ordinary reach of a step. Restrict (O4) to molecules fitting such charts, with the exponentially small error already proved.
+
+In a hole \(I\) keep its inner layer adjacent to the parent support unmarked and of the prescribed color. Write \(Z_a(I)\) for its true partition sum with exterior color \(a\), including weight \(d_a\) on this layer. More generally the same notation permits a finite connected domain with connected exterior and an unmarked inner boundary. Set \(\partial I\) equal to the crossing edges. The available supports lie off the layer. Their hulls lie inside and miss the layer, since each layer site has a path out via its exterior neighbor. In particular the induction in holes below is strictly on smaller domains.
+
+\subsubsection{Computable capped pressures}\label{o5.3}
+
+\begin{lem}[Capped pressures]\label{cap}
+The truncated activities (O10) define computable continuous pressures $f_a$. The true partition functions in finite holes satisfy (O11) with $f=\max f_a$. If $(f-f_a)|H(S)|\le .2$, the cap is inactive.
+\end{lem}
+\begin{proof}
+For exterior color \(a\), with \(j=|S|\), set
+\[
+ K_a(\gamma)=w(\gamma)d_a^{-j}
+       \prod_{I}\frac{Z_{a_I}(I)}{Z_a(I)},\qquad
+ K'_a(\gamma)=\min\{K_a(\gamma),\,w(\gamma)e^{j/2}\}.                \tag{O10}
+\]
+Only contours with that exterior are included. The \(a_I\)'s are the interior colors. Every \(Z\) in (O10) is a \emph{true finite} sum. There is no oracle in the cap. All entries are continuous computable real functions of the probes. To evaluate an interior one may enumerate configurations, or use the exterior-contour recursion.
+
+Write \(\Xi_a\) for the gas of \(K'_a\) with nonadjacency of supports, allowing nesting without color tests. With uncapped \(K_a\) its sum times \(d_a^{|I|}\) is exactly the true partition function. Group by outermost contours. The inner fictitious gases of color \(a\) give the denominators in (O10) including the unmarked layer weights after restoring the background \(d_a\). They cancel, leaving precisely the physical interiors. This is an induction starting with an empty set of contours. In particular the capped expression is a lower bound. The grouping works on a torus restricted to small contours with a specified exterior color. The exterior exists by the detour argument and the fact that a nonadjacent collection of proper hulls cannot cover a connected torus.
+
+For use below, the pressure \(f_a=\log d_a+\lim |I|^{-1}\log\Xi_a(I)\) exists, is continuous and computable, and \(0\le f_a-\log d_a\le 2\delta\). For a finite set \(A\) allowing all supports contained in it, the log gas differs from \((f_a-\log d_a)|A|\) by at most \(2\delta|\partial A|\). Forbidding also a set \(B_0\) of anchors or support sites costs at most \(2\delta |B_0|\). On the whole torus using small supports the error is \(O_H(N e^{-c_H' L})\). The finite-set bound on the torus has the same additional error, with a common constant.
+
+Here are details proving these estimates and their effectiveness. Expand the logarithm of the hard-core gas as a sum on ordered lists of contours divided by the list factorial. For a list the coefficient is the sum of \((-1)^{|E|}\) over connected graphs of incompatible pairs, including incompatibility of repeats. This follows by expanding pair factors \(1-1_{\rm incompatible}\) and splitting graphs into connected components. Its absolute value is bounded by the number of spanning trees of the incompatibility graph. Indeed order all edges and group connected graphs by their increasing-order minimum spanning tree. For a fixed tree one can add independently just the edges heavier than all edges in their tree path. The alternating sum over these additions has modulus at most one.
+
+Even with an extra multiplier \(e^{.5\sum j}\), and even after increasing each capped activity by a factor up to \(e^{.1j}\), the absolute sum of log terms whose union hits a specified site is at most \(2\delta\). Root a tree at a contour containing the site, overcounting possible roots. The rooted subtree sum for a fixed root of size \(j\), excluding its weight, is bounded by \(e^{.2j}\). Induct on depth, summing unordered children with their factorials. The exponent for the children is at most \((1+\Delta)j\delta\) by (O8), since \(.5+.1+.5+.2<2\). This proves the bound and absolute convergence. It also justifies the logarithm identity by scaling from zero. Allocate each log term equally to sites of its union. Missing terms in a restriction hit the boundary because that union is connected. The torus and infinite sums agree for terms of total size below an effective \(c_H' L\), by lifting the union with all adjacencies and the individual hulls. This proves the stated errors. Enumerating terms through total size \(s\) at a fixed site leaves error at most \(2\delta e^{-s/2}\). Finite shells and holes are effectively enumerable. There is no complexity claim.
+
+More explicitly, the rooted estimate follows by induction from $B_0(\gamma)=1$ and
+\[
+ B_{m+1}(\gamma)=\exp\left(\sum_{\gamma'\not\sim\gamma}
+ K'_a(\gamma') e^{.6|S'|} B_m(\gamma')\right)\le
+ \exp((1+\Delta)|S|\delta).
+\]
+Here $\not\sim$ indicates incompatibility, including repetition. Distinguishing the root cancels one factorial and the exponential accounts for unordered child lists. This bounds the absolute series and its restriction to clusters meeting the inner endpoints of crossing edges. Giving each support touching a forbidden set its own rooted bound gives the stated deletion cost. In particular the unmarked boundary layer in $Z_a(I)$ loses at most $2\delta|\partial I|$ on top of the finite-set error.
+
+\par\emph{Why the maximum is physical.}\label{o5.4}
+
+Put \(f=\max_a f_a\), \(g_a=f-f_a\). Call \(a\) stable if \(g_a=0\). We prove
+\[
+ e^{f_a|I|-4\delta|\partial I|}\le Z_a(I)
+                  \le e^{f|I|+10\delta|\partial I|},                \tag{O11}
+\]
+and that a contour with \(g_a|H(S)|\le .2\) is uncapped, meaning \(K_a=K'_a\). In particular all contours of a stable exterior are uncapped. The lower estimate already follows from (O10) and the gas bounds.
+
+Assume the upper bound for smaller holes. Since \(\max d_a=1\) we have \(f\ge0\). Also \(-\log d_a\le g_a+2\delta\). The total hole edge boundary is at most \(\Delta j\). Hence
+\[
+    K_a\le w\exp\{g_a|H(S)|+(2+14\Delta)\delta j\}.
+\]
+This proves the cap assertion at this stage of the induction. All nested contours \emph{when evaluated with the same fictitious exterior \(a\)} inside a hull passing that test pass it too.
+
+For the upper bound call a contour large for \(a\) when \(g_a|H|>.2\). From the physical exterior contours distinguish all such large ones. Denote their collection by \(\mathcal B\) and the domain left after deleting their hulls by \(A\). Sum the remaining, small-for-\(a\) exterior contours with their true interiors. On their hulls the denominator in (O10) equals the capped fictitious gas with its background since the entire fictitious subtree is uncapped. Thus their sum, including the unoccupied background on \(A\), is bounded by \(d_a^{|A|}\Xi_a(A)\). Indeed in the grouped gas retain the same small exterior contours and all their fictitious interiors, then drop restrictions for an upper bound. This step does not count large contours hidden behind a different physical color a second time.
+
+Use induction inside the distinguished contours. The crossing edges of each deleted hull number at most \(\Delta j\). After division by \(e^{f|I|}\) the result is bounded by
+\[
+ e^{2\delta|\partial I|}
+ \sum_{\mathcal B} e^{-g_a|A|}
+            \prod_{\gamma\in\mathcal B} w(\gamma)e^{.05j}.          \tag{O12}
+\]
+The exponent .05 more than covers \((10+2)\Delta\delta j\), with \(f\ge0\) on the deleted supports. For \(g_a>0\), by (O8)--(O9) the sum of large choices through a specified site, even with \(w e^{.5j}\), is at most
+\[
+ \delta\min\{1,5g_a\sup_{j\ge1} j^4 e^{-1.5 j}\}
+                       \le 10\delta\min(1,g_a).
+\]
+For \(g_a=0\) the sum vanishes. Explore the domain from its outside, in a fixed order of exposed sites. A first encountered hull must be met on its support. Either record one such contour and skip its hull, or pay \(e^{-g_a}\) and pass the site as outside. The two bounds sum to at most one, even with \(e^{-g_a/2}\) in place of \(e^{-g_a}\). Every admissible collection has this encoding. Remaining components are reached through the explored set or domain boundary, and forbidden choices can only reduce the sum. This bounds (O12), proving (O11) by induction. The argument uses positive weights throughout.
+
+For the exploration bound, if a domain is nonempty take the least unvisited site adjacent to the exterior or to already explored sites. A skipped hull has a connected outside layer, so each unvisited component is accessible, and this next site cannot be strictly inside a hull encountered for the first time. At such a site the two branches have total cost at most
+\[
+ e^{-g_a/2}+10\delta\min(1,g_a)\le1
+\]
+since $1-e^{-u/2}\ge(1-e^{-1/2})\min(1,u)$. Each branch reduces the number of sites left. Induction over that number bounds the sum, with the empty remainder weighted one. The hull test for a contour uses only smaller holes, independently of the bound for the domain being proved. This orders the two inductions without circularity.
+\end{proof}
+\subsection{Tori, volumes and conditioning}\label{o6}
+
+\subsubsection{Exterior colors}\label{o6.1}
+
+\begin{lem}[Stable exteriors and physical conditioning]\label{torus}
+In common normalization each stable exterior contributes (O13). All other contributions have relative mass exponentially small in $L$, also after imposing the torus syndrome conditions. The probability in a stable phase that a specified site lies inside or on an outer hull is at most $10\delta$ up to exponentially small errors.
+\end{lem}
+\begin{proof}
+First exclude non-small supports. In the remaining torus ensemble a stable exterior \(a\) contributes
+\[
+                   e^{fN}\big(1+O_H(e^{-cL})\big) .                 \tag{O13}
+\]
+Indeed (O10) is exact and the torus gas error is exponentially small. An unstable exterior contributes \(O_H(e^{fN-c_a L})\). Apply (O12) with the torus gas error. Guess a site outside the large hulls at cost \(N\) and explore from there. Retain a factor \(e^{-g_a|A|/2-.2\sum j}\) from the slack, since exploration works with .5 in place of .05. By (O9), \(N\le |A|+(\sum j)^4\). For fixed \(g_a>0\) this absorbs the polynomial cost with exponential room.
+
+To justify the exclusion, prescribe \emph{all} non-small supports and their markings, of union \(B_1\). No small contour can surround one. In each component of the complement, the region outside the remaining small hulls is connected by the layer detours of Section~\ref{o5.2}. Its color is forced by the support along the boundary, which cannot be touched by a separate contour. Inconsistent prescriptions have weight zero. Apply (O12) in each region, restricting to small supports, with a boundary cost at most \(10\delta\Delta |B_1|\) in total and exponentially small gas errors. More explicitly, use only exterior contours whose hulls lie in that region. The interior estimates are on their lifted holes. The capped gas upper estimate on the rest permits all supports contained there, and exploration starts on the boundary. This does not require the region itself to lift or have a connected exterior. Thus after division by \(e^{fN}\) the sum is bounded by the nonempty part of the product gas with weights \(W(S)e^{.1|S|}\) on non-small supports, up to \(1+o(1)\). Dropping exclusions gives at most \(\exp(N\delta e^{-c_H L})-1\) after reducing \(c_H\), by (O8). The same estimate covers a completely marked torus.
+
+With only small contours each cycle component is carried by a lifted support and bounds, so conditioning on the true syndrome groups costs exponentially little. Restoring exceptional planar molecules costs exponentially little as well. Therefore the measured law has one exterior color per stable phase with equal leading masses. In particular no chosen phase at coexistence is exponentially rare. For a stable exterior the probability that a specified contour is outermost is at most \(K'_a\), by the positive gas identity and deletion of that contour. The same holds in an interior with stable prescribed exterior. Consequently the probability at a specified site of belonging to any outer hull is at most \(10\delta\) in the torus phase. To count translated hulls use (O9), (O8) and \(\sup j^4 e^{-1.5j}<2\), rooting the support first. Also the chance of any exterior support of size \(\ge s\) is at most \(N\delta e^{-s}\). In particular all exterior hulls have ordinary diameter below any fixed small fraction of \(L\), except at exponentially small cost. These estimates include all their nested occupants.
+
+To spell out the detour with a long displacement, each crossing $G$-edge from a complementary site into a small hull ends on its support. A path segment entering and leaving can be replaced between its last outside and next outside vertices by the exterior layer path from Section~\ref{o5.2}. This path avoids the other nonadjacent hulls. A non-small prescribed support cannot be inside a lifted hole or adjacent to the replacing support, so the replacement stays in its complementary region. The calculation is graph-theoretic even when an edge jumps across an ordinary coordinate cut. Each cyclic primal or dual syndrome confined to a lifted component contracts there. Thus excluding nonzero winding changes the partition sum by at most the weight of non-small supports. One can remove large planar molecules before this conditioning since their deletion preserves every syndrome. In particular the lower contribution of a stable sector survives both operations.
+\end{proof}
+\subsubsection{What a connected path can reach}\label{o6.2}
+
+\begin{lem}[Volume of a reachable minority component]\label{volume}
+For a unique stable color $a_*$, the largest $G$-component of (O14) has at most $C_H\log L$ sites with probability $1-o(1)$. For $0<\xi<.01\min(\{1\}\cup\{g_a:g_a>0\})$ the stopped volume $V$ in each unstable domain obeys the unnormalized induction bound
+\[
+ Z_a^{(\xi)}(I)=\sum_{\omega}\mathrm{wt}_a(\omega)e^{\xi V(\omega)}
+ \le \exp\{f|I|+10\delta|\partial I|\}.
+\]
+\end{lem}
+\begin{proof}
+Suppose the unique stable color is \(a_*\). On a torus with that exterior, the largest \(G\)-component of the union
+\[
+      \{\text{marked sites}\}\ \cup\ \{x:s_x\ne a_*\}                \tag{O14}
+\]
+has \(O_H(\log L)\) \emph{sites}, with probability \(1-o(1)\). This is a stronger conclusion than logarithmic diameter. Its constant may diverge when a pressure gap closes.
+
+Here is a volume proof. In an unstable region count every site down through its exterior contours, including their supports. Continue recursively into unstable holes, stopping before entering any stable hole, including its inner boundary layer. Denote this count by \(V\). For a small constant \(\xi>0\) the true unstable partition sum weighted by \(e^{\xi V}\) is at most the upper bound in (O11). To see this take
+\[
+              0<\xi< .01\min\big(\{1\}\cup\{g_a:g_a>0\}\big).
+\]
+Repeat the upper induction. Pay \(e^\xi\) per exterior site, and for small-for-\(a\) exterior contours overpay by \(e^{\xi |H|}\) on their entire hulls. This is implemented in the fictitious gas by increasing the small activities by that factor and leaving the other capped activities unchanged. The upper grouping remains valid since fictitious descendants only increase. The exponent increase on each such activity is at most .002. The log of the gas on \(A\) increases by at most
+\[
+        \xi\, |A|\, \sup_x\sum_{\gamma\ni x}
+                 |H| K'_a(\gamma)e^{.002}\ \le\ 10\delta\,\xi |A|
+\]
+where \(\gamma\ni x\) means support membership. Differentiate in the added exponent, using that the probability of an included polymer is at most its weight. Thus the loss from the exterior exponent is at most \((1+10\delta)\xi |A|\). For large-for-\(a\) supports pay \(e^{\xi j}\) and use the weighted induction on unstable holes and (O11) on stable holes. Formula (O12) still works with \(e^{-g_a |A|/2}\) and .1 instead of .05. This proves the volume assertion in unstable regions as an \emph{unnormalized} bound. Dividing prematurely by an unstable partition sum would lose the estimate.
+
+Specifically the induction has empty-domain value one. Given all smaller holes, a distinguished large support costs at most $w\exp\{(\xi+12\Delta\delta)j\}$ after the interior and cut errors. The small-activity change gives an outside exponent at most $-g_a+(1+10\delta)\xi<-g_a/2$. Thus the same two exploration branches bound the sum by one. The boundary factor $e^{2\delta|\partial I|}$ fits inside the asserted bound. The stopped count charges no site of a stable child domain, even on its unmarked inner boundary. Traversing an edge to any deeper component there would require a visit to that collar.
+
+In any stable exterior domain, start at one of its outer contours. Count its support and the preceding stopped volumes in its unstable holes. The exponential moment times the indicator of this outer contour is bounded by \(w e^{.5j}\). In the grouping formula replace its physical interior sums by the weighted ones just bounded, leaving the fictitious stable denominators unchanged. The estimate before (O12) with \(g_{a_*}=0\), plus \(\xi j\), gives the claim. The remaining gas with that contour removed is bounded by the full stable gas. Thus in a stable domain of at most \(N\) sites the probability of any such count exceeding \(v\) is at most \(N\delta e^{-\xi v}\).
+
+Expose the physical decomposition successively, restarting at stable holes. Conditional on the parent data a fresh hole has exactly its prescribed law. There are at most \(N+1\) stable domains to examine, since each proper one has a disjoint unmarked collar. A union bound gives \(N(N+1)\delta e^{-\xi v}\). A path in (O14) cannot cross an unmarked stable collar or pass between different exterior hulls in the same stable domain. It therefore lies in one of the counted sets. Take \(v\) a sufficiently large multiple of \(\log L\) and restore the exponentially rare exceptions. This proves (O14). If there is no unstable color the same argument counts supports alone.
+
+One can enumerate the restarts in depth-first order, with a dummy empty search if the index exceeds the number of domains. The conditional bound at every genuine restart is uniform over the disclosed parent contours. Taking expectations and summing gives
+\[
+ \Pr\{\max |C|>v\}\le N(N+1)\delta e^{-\xi v}+O_H(e^{-cL}).
+\]
+For instance $v=12\xi^{-1}\log L$ suffices. The constant need never be extracted by the decision algorithm.
+\end{proof}
+
+\section{Deciding by physical fields}
+\subsection{Physical fields separate the phases}\label{o7}
+
+The physical pressure per site has a limit. Up to common factors it is \(f\) by (O13). Common factors from uniform row multiplicities cause no difficulty. For example the ranks of the boundary maps on the four-torus follow by rank-nullity from the cellular counts and the fixed Betti numbers. Alternatively the limit of the original pressure follows by cutting large cubes into fixed smaller cubes. The change of log trace is at most the summed dimensionless norm of deleted terms by differentiation and the trace bound. At each fixed input the crossing cost per site tends to zero as the small cube grows. Use the original pressure, without the subtraction of the largest onsite reward, for all convexity arguments.
+
+\subsubsection{Conditional derivatives for a shared center}\label{o7.1}
+
+\begin{lem}[Physical response on a shared bit]\label{slope}
+The conditional derivative obeys (O15) uniformly. A stable phase supplies a supporting slope with its bit sign and magnitude at least $\tfrac12 l_0\beta^{1-k}h^{k-1}$ for the reference field, with scale one before the factor $1/2$ for an unshared bit.
+\end{lem}
+\begin{proof}
+Fix all logical classical labels and all virtual rows. The spectator trace on this block is a positive real number \(Z_{\rm sp}\). At a specified cell and bit temporarily give the reference flip a separate parameter \(t_{xi}\). With all nonreference rewards \(h\) and \(|t_{yi}|\le h^k\) for all bits, the following estimate is uniform in the labels, sites and volume, for small \(h\):
+\[
+   \partial_{t_{xi}}\log Z_{\rm sp}
+       =s_{xi} A_{xi}h^{k-1}+O_H(h^k),\qquad
+      l_0\beta^{1-k}\le A_{xi}\le u_0\beta^{1-k}.                  \tag{O15}
+\]
+For \(k=1\) the derivative is exactly \(s_{xi}\).
+
+For the uniform Taylor assertion, expand the spectator trace with time interval scaled to one. Mark a bundle if it starts away from zero or has any jump. The remaining all-zero trace factor is divided out. Connected sets for overlapping incident neighborhoods factor by interleaving jump times and using the diagonal gate (O3). At complex probe moduli \(\le z\) the absolute activity per marked site is bounded by \(\nu+B(e^{bkz}-1)\), since all lost rewards are nonnegative, and a static disagreement pays \(e^{-\beta}\). One can use as overlap graph the graph joining centers in a common reward support, of degree at most \(C-1\), since the labels are fixed. For a sufficiently small computable \(z>0\) the sum over connected sets through a site of these bounds to power \(j\) times \(2^{Cj}\) is below \(1/4\), by (O5) and the tree count (one may bound it using \((4C)^{j-1}\)). Scalar deletion as in Section~\ref{o4.2} gives a log deletion ratio bounded by one on this polydisc. Deleting the specified center removes its derivative. Cauchy estimates, first on that single parameter, then scaling all \(h,t\) by \(h\mapsto z',\ t\mapsto (t/h^k)(z')^k\), give the uniform remainder. This also supplies a computable smallness threshold if desired.
+
+For the coefficient, at the differentiated cell the jump counts for that bit must all have the same parity to return. A further reference insertion costs at least order \(h^k\). Without one, exactly one jump on each other share is needed at the leading order. All other bundles are static at that order. Lower disconnected terms in the logarithmic derivative cannot subtract a contribution of smaller degree, as the differentiated numerator itself has no lower degree.
+
+Condition on the other static differences with their true zero-field weights. At the specified bundle normalize the agreeing state to weight one. Every nonzero state has the same weight \(e^{-D_x}\) with \(\beta\le D_x\le\beta(1+U)\). The \(k\) jumps in any order, taking the nonreference toggles and their sum, have no nonempty proper subcollection summing to zero. Therefore the path visits \(k\) distinct states on the time circle. Its only sign is \(s_{xi}\). For a lower bound start at zero, take one order, put the first jump in the first half and each following gap in \([0,1/(2k\beta(1+U))]\). The penalty is at most \(1/2\) in the exponent and the static denominator at most \(1+\nu\). For an upper bound per order at most \(k\) starting states visit zero. On the circle integrate the \(k-1\) other gap lengths with penalty at least \(\beta\) each, obtaining at most \(\beta^{1-k}\) per such start. More explicitly the ordinary ordered simplex has cyclic gap coordinates with the split gap at the origin contributing a factor at most one, and any one gap can be eliminated. Paths never visiting zero contribute at most \(B e^{-\beta}\) after summing orders. This proves (O15), including the stated constants.
+
+Choose \(h\) small enough that the remainder is below \(\tfrac14 l_0\beta^{1-k}h^{k-1}\). Thus the probe shifts a single-spin conditional log ratio, with the other labels fixed, at rate of order \(h^{k-1}\) in its reference parameter, with uniform sign. One may also sweep that \emph{one} reference parameter from \(-h\) to \(h\) with other reference parameters zero. The odd part of its log trace has leading coefficient \(s_{xi}A_{xi}h^k\), by the same return test and the deletion bound. Even terms cancel between endpoints. This last statement is about the one-site conjugate response. The simultaneous phase selection below uses a narrower reference interval to avoid a spurious conclusion from even terms. No claim about the least order among all physical perturbations is required.
+
+If \(a\) is stable, at least a fixed positive fraction of the partition sum has at most \(100\delta N\) cells different from \(a\), for all large sides. This follows from (O13), the hull estimate and Markov's inequality, with the negligible conditioning errors absorbed. This event is a projector on the logical spins alone, commuting with the probed Hamiltonian throughout the parameter box. Its restricted log trace divided by \(N\) is convex in each field and has the same limit as the total pressure \emph{at the point under consideration}. Convexity follows by differentiating twice in an eigenbasis, with the diagonal variance and the off-diagonal logarithmic means nonnegative.
+
+For bit \(i\) the derivative of that restricted pressure has the sign \(a_i\) and magnitude at least \(\tfrac12 l_0\beta^{1-k}h^{k-1}\), using 1 in place of the scale at \(k=1\) before the factor \(1/2\). Indeed (O15) holds at each fixed label, and the exceptional fraction times \(u_0+l_0\) is negligible by the choice of \(\delta\). A subsequential limit of the derivatives gives a supporting slope of the unrestricted pressure on that coordinate line. To see this, use the finite-volume tangent inequality for the restricted trace, bound its value at the displaced parameter by the full trace, then pass to the limit. The pressure therefore has distinct left and right slopes whenever two stable colors differ in that bit.
+\end{proof}
+\subsubsection{Why the strict search terminates}\label{o7.2}
+
+On an open parameter box the set with no coordinate corner is dense. For each fixed choice of the other parameters a one-variable convex function has at most countably many jumps of its monotone slope. The sets are measurable by rational difference quotients, so integration over the box excludes a null set for each of the finitely many coordinates. There is a unique maximizer at every remaining point. A strict maximum persists on an open neighborhood by continuity of (O10) and the uniform gas tail. Hence one exists at rational probe parameters, at arbitrarily small cost. For \(k>1\) this works at each sufficiently small fixed rational \(h>0\), without assuming that an even background shift vanishes.
+
+\emph{Algorithm.} Choose a split budget strictly inside \(r\). Enumerate rational probes satisfying the explicit norm and mask bounds, dovetailing over \(h\) tending to zero when needed. At each compute intervals for all \(f_a\) by Section~\ref{o5.3} to increasing precision. Stop a block when one lower endpoint exceeds all competing upper endpoints. For each block read the Boolean functions \(l\) of Section~\ref{o2.1} at that winner. Return YES if any array in any block has value 1, otherwise NO. No comparison against exact equality is performed. The procedure terminates on every input of the class, even off the robust promise. Syntax and any supplied finite certificates may be checked first with a default outside the input format. The time exponent of physical loss is never requested as input.
+
+\subsubsection{Stronger algorithm with a finite field grid and a prescribed precision}\label{o7.3}
+
+There is no need to search indefinitely for a certificate. In a block of \(b\) bits, \((b+1)^b\) trial fields suffice, together with a computable lower bound for the best gap among these trials. The following quantitative version also explains how a margin in pressure, which need not be a local spin odds, enters the decision.
+
+First make the derivative estimate effective on a box. For \(k=1\) take any sufficiently small rational half-width \(\tau>0\) within budget and put \(c=1/2\). For shared blocks take a rational disk radius \(0<z<1\) satisfying Section~\ref{o7.1}. Put \(A=l_0\beta^{1-k}\). In the log deletion ratio the single-parameter derivative on the half disk is bounded by \(2/z\). At all reference fields zero and common nonreference \(h<z/4\), the Cauchy tail beyond degree \(k-1\) in that derivative is at most
+\[
+                    (4/z)(2h/z)^k .
+\]
+Choose rational \(h\) satisfying the cost, mask and contact tests and making this less than \(Ah^{k-1}/8\). To vary all reference fields together from zero in any real direction of sup norm one, use Cauchy again on the one complex line of these fields. The change in the derivative is at most \(8\tau/z^2\) for \(\tau\le z/4\), independently of the number of cells. Thus take
+\[
+        \tau= A h^{k-1} z^2/128,\qquad c=A h^{k-1}/2 .
+\]
+This slightly enlarges the reference box used in Section~\ref{o7.1} when \(h\) is very small. It still fits within the cost \(bk h/\beta\). On this box the conditional derivative differs from its leading term by less than \(A h^{k-1}/4\). The restricted derivative argument of Lemma~\ref{slope} therefore still gives magnitude at least \(c\).
+
+Second, for \emph{every} color \(a\), even if unstable, the actual partition sum restricted to at most \(100\delta N\) departures from \(a\) is at least
+\[
+          \tfrac12\exp\{N f_a-o(N)\}                                \tag{O16}
+\]
+in the common normalization of the contour weights. To prove it, sample the capped small-support torus gas of exterior \(a\). By deletion, the chance of including an individual contour is at most its capped activity, so the same (O8)--(O9) expectation and Markov estimate give at least half its mass on lists with total exterior hull volume at most \(100\delta N\). Group by these exterior contours. Increasing \emph{every} activity to its uncapped value only increases the mass of each such group. The cancellation in (O10) makes these uncapped groups precisely the true physical interiors. Whatever those interiors do, there are still enough exterior sites of color \(a\). All cycles in these groups bound and every used planar molecule was allowed in the original positive expansion. No exponentially small \emph{absolute} approximation error is subtracted from a possibly much smaller phase mass. This proves (O16) by the torus gas bound. The common normalization includes the syndrome multiplicities.
+
+Write \(P(t)\) for the physical pressure along a coordinate, keeping the other probes fixed. By (O13) its difference from the limiting, physically normalized log of (O16) is at most \(g_a(t)\). Equivalently take the log ratio of restricted to total traces at the same point so all normalization constants cancel. Convexity of the restricted trace, in logarithmic units, yields for \(t'>t\)
+\[
+ \begin{split}
+ a_i=+1&:\quad P(t')\ge P(t)-g_a(t)+c(t'-t),\\
+ b'_i=-1&:\quad P(t)\ge P(t')-g_{b'}(t')+c(t'-t).
+ \end{split}                                                        \tag{O17}
+\]
+This argument needs no differentiability of any capped function. In particular two opposing near-maximizers in this order require \(g_a(t)+g_{b'}(t')\ge 2c(t'-t)\).
+
+Take \(b+1\) evenly spaced values in \([-\tau,\tau]\) per coordinate. Let \(d_0=2\tau/b\) and \(G_*=c d_0/2\). On any one grid line at most one point can have both signs of its varying bit among colors of gap at most \(G_*\), by (O17). Every point with two near-maximizers is bad in at least one bit. There are at most \(b(b+1)^{b-1}<(b+1)^b\) bad points. At some point the maximum exceeds the runner-up by more than \(G_*\). Evaluate the capped pressures everywhere to error below \(G_*/8\), using the explicit series tail and interval arithmetic on the retained terms. Choose a point with computed lead above \(G_*/2\). This is a finite prescription for a total algorithm. At fixed interaction structure the guaranteed gap scales linearly with the small field budget for \(k=1\), and at least as a constant times its \(2k-2\) power for \(k\ge2\), by taking \(h\) proportional to that budget once it is small. These powers are sufficient for a decision. The order-\(k\) odd response and this grid guarantee are different estimates.
+
+\subsubsection{Direct implementation using physical pressure only}\label{o7.4}
+
+\begin{lem}[Resolving the signs by open boxes]\label{grid}
+In a block with $b$ bits a grid of $(b+3)^b$ field points, evaluated to pressure error at most $cd/32$ at spacing $d$, suffices to certify one unique stable color. The constants and a sufficient box size are computable from the presentation and radius.
+\end{lem}
+\begin{proof}
+The algorithm can avoid computing contours altogether. At fixed structure the side of a sufficient test box grows at most as a power of the inverse radius. This concerns box side, not the time to evaluate a matrix exponential.
+
+Keep \(c,\tau\) of Section~\ref{o7.3}. Use \(b+3\) equally spaced values on \([-\tau,\tau]\) with spacing \(d=2\tau/(b+2)\), and test all \((b+1)^b\) interior grid points. Compute the physical pressure at these points and their immediate axial neighbors with absolute error at most \(cd/32\). For one coordinate at one point write \(D_-,D_+\) for the incoming and outgoing secant slopes of the exact pressure over one step. The computed slopes have error at most \(c/16\).
+
+\begin{itemize}
+\item If the computed incoming slope is greater than \(-c/2\), record a plus.
+\item If the computed outgoing slope is less than \(c/2\), record a minus.
+\item Otherwise leave that bit unresolved.
+\end{itemize}
+
+The tests cannot conflict. A stable color has a supporting slope between the exact secants with its bit sign and magnitude at least \(c\). The first test therefore rules out a stable minus and the second rules out a stable plus. If a bit is unresolved then \(D_-\le-7c/16\) and \(D_+\ge7c/16\). Monotonicity of consecutive secants allows this at most once per line, even allowing the numerical errors. There are at most $b(b+1)^{b-1}$ unresolved interior points among $(b+1)^b$, by counting coordinate lines. At a fully resolved point the recorded vector must be the unique stable color. Indeed (O17) rules out any other color within gap \(7cd/16\) there. For example a negative bit of gap at most \(7cd/16\) would require \(D_-\le-9c/16\), inconsistent with a recorded plus. Thus the procedure has a quantitative certificate with no cap evaluation.
+
+For an explicit box bound, at each probe write the dimensionless physical reward list per cell as \(B_j\) with coordinate spans \(R_{j\mu}\) of its support. Use a common bound
+\[
+        C_{\rm cut}\ \ge\ \sum_j \|B_j\|\sum_{\mu=1}^4 R_{j\mu}
+\]
+over the grid. On a torus tiled by cubes of side \(s\) at most the fraction \(\sum_\mu R_{j\mu}/s\) of a term's translates cross a cut, by counting the possible anchor residues. Removing them leaves independent identical open cubes. Integrating the log-trace derivative along this deletion bounds the pressure error by \(C_{\rm cut}/s\). Take the large torus limit along multiples. One may use
+\[
+             s>64 C_{\rm cut}/(cd)
+\]
+and evaluate \(s^{-4}\log\operatorname{Tr}\exp(\sum_{j,x:\,{\rm inside}} B_{j,x})\) to error \(cd/64\). The exponential and positive real logarithm are computable by convergent series with norm bounds and interval refinement. Use the single block's pressure when testing separate blocks, or fix the others since they add a constant. This gives \(O_H(1+r^{-1})\) box side for \(k=1\) and \(O_H(1+r^{-(2k-2)})\) for \(k\ge2\) at fixed block data, with computable constants. The input range is part of the constant. There is no need for a computable upper bound on the time at which the \emph{unprobed} material exhibits its asymptotic behavior.
+
+The limiting pressure does not depend on the sequence of sides. At fixed open side $s$, crossing terms for a general $L$ cost at most $C_{\rm cut}/s+O_H(s/L)$ per site, including all interactions in a leftover slab, whose normalized log dimension is also $O_H(s/L)$. Thus limsup and liminf differ by at most $2C_{\rm cut}/s$ for every $s$.
+\end{proof}
+The direct algorithm requires only the physical field directions, the bit-to-row tables, finite slope bounds and the radius. For a raw algebraic list known to be in the presented class but lacking its layout, one may also enumerate the finite constructor descriptions and their strict test certificates until a termwise match is found. Restrict this observation to the algebraic constructors, comparing their microscopic terms exactly, including the original private pairs. It halts on every such class member regardless of robustness. Totality on arbitrary strings uses the stated input format with finite descriptions, without assuming a decision procedure for arbitrary circuit equivalence.
+
+\section{From the winning color to storage or loss}
+\subsection{A winning array stores a qubit}\label{o8}
+
+\begin{lem}[A protected pair]\label{owin}
+At a probe with unique exterior color $a_*$ and an array with $l(a_*)=1$, thermal writing gives $F=1-o(1)$ through every polynomial horizon.
+\end{lem}
+\begin{proof}
+In the selected array of Section~\ref{o7} with \(l(a_*)=1\), every ordinary zero-type component and every connected virtual defect cycle has small ordinary diameter with exponentially high probability. In the ensemble of Section~\ref{o6} they are inside exterior hulls, which are separated in \(G\). For cycles use the adjacency of anchors at incident edges. One can take any sufficiently small fixed diameter fraction \(\eta L\), at fixed input, with error \(O(e^{-cL})\). These statements concern measurement projectors, independent of the auxiliary contour choices.
+
+Use on \(A\) a pair of logical two-torus Paulis, one primal, one dual, of odd intersection. For each virtual syndrome fill every connected cycle fitting a lifted coordinate box of spans less than \(L/10\) in a shortest such box, with fixed ties. Fill the remaining total boundary by any fixed rule. In the corrected frame take the logical qubit algebra with identity on all multiplicities. This is a matrix algebra on every syndrome since the bare Paulis commute with the checks and anticommute with each other. Transport it back through \(U_s\) of Section~\ref{o4.1}. The three Pauli images \(O_i\) define the adjoint of a reader. They satisfy the Pauli relations globally, with no selection event needed.
+
+If \(P_{\rm good}\) tests the diameter conditions, then
+\[
+              [A,O_i]P_{\rm good}=0                                   \tag{O18}
+\]
+for every matrix \(A\) in any ordinary ball of radius \(c'L\), with \(\eta,c'\) sufficiently small. In a source-to-target classical block, remote unchanged zero-type components have the same controlled solves. They cancel since their controls and operations lie on their own slots. Changed, split or merged components use only old components meeting a bounded enlargement of the edit and sites of the edit itself. Thus in virtual coordinates the intervening operator is supported in the edit enlarged by \(O(\eta L+1)\), even for changes of the \(D_c\)'s. Resolve spectators, other blocks and private pairs by matrix entries and expand the data operator in Paulis. Only syndrome components meeting the enlarged edit can change. New affected cycles can have many edges but all affected cycles and their chosen fillings lie in one contractible box when the constants are small. The error plus the difference of corrections is closed there, separately on both lattices. Contracting the box expresses it as a three-boundary, hence stabilizers up to phase. Unchanged corrections cancel in the intertwining relation. This proves (O18) on every good source, including coherent blocks and arbitrary targets. Bundle coordinates enlarge physical support by a bounded amount. These details are why the test for filling uses spatial span.
+
+Apply the argument of Section~\ref{w7.2} with all labels regular for the algebra, and (O18) in place of (W8) on the good source. The Pauli commutators with the true Hamiltonian have Gibbs norm $O(N e^{-cL/2})$. The exact trace correction there changes all three correlations by exponentially little, and the same cb estimate gives the stated horizon. This uses only the enabled rows after $U_s$, including for a compiled block since the physical virtual signs commute with the individual strings.
+\end{proof}
+\subsection{With no winning array every thermal write loses}\label{o9}
+
+\begin{lem}[No protected pair]\label{oloss}
+If $l(a_*)=0$ for every array in every block at the selected probes, every thermal write has loss. This holds for both the direct tables and the private-pair representation.
+\end{lem}
+\begin{proof}
+We first give the comparison for a block with direct tables, including (O3). For a fixed mask in (O7) pinch all classical logical labels and all differences outside \(M\). These commute with \(W_M\). In each resulting block put
+\[
+   A_M=\bigcup_{x\in M}\text{bundle neighborhood}(x)
+                         \ \cup\ \{x:s_x\ne a_*\}.
+\]
+By (O14) its components have at most \(C_H\log L\) sites except with total mass \(o(1)\). The test uses only the labels already pinched. At sites outside \(A_M\) pinch the data into the individual \(X_A,Z_B\) bases. All enabled incident products there use only those matrices, since no cube using \(A\) for its \(Z\) check can contain such a site. No mask insertion acts there. These projectors preserve the block weight.
+
+After those measurements the remaining weight factors over the connected components of \(A_M\). A row using several remaining data slots either lies in the marked bundle neighborhood if it reads a remaining difference, or uses a single ordinary star or cube whose face anchors are mutually within two generator steps. A nontrivial gate using a remaining difference has its entire support in that bundle neighborhood. All classical variables are fixed. The middle factors in (O7) act on the indicated neighborhoods, and connected mask pieces have connected unions. Thus both outer exponentials and the middle operator have the required factorization, even if they fail to commute with one another. On \(j\) sites the positive weight has condition number at most \(e^{C_H' j}\) by the sum of incident norms and the spectral bounds of Section~\ref{o4.2}. Diagonalize each component in a rank-one eigenbasis. The resulting full dephasing is denoted \(\Delta_M\).
+
+For a Hermitian contraction \(O\) we get
+\[
+          \sum_M\|O-\Delta_M O\|_{W_M}^2
+              \le L^{p}\mathcal G_\sigma(O)+o(1).                   \tag{O19}
+\]
+Here are the norm details. Pinching by projectors preserving a weight is orthogonal in that weighted norm. Its loss is bounded by the sum of squared commutators with the projectors by block expansion. For commuting orthogonal projections the joint loss is at most their summed losses. Apply this first to the fixed classical measurements, then inside their blocks to the exterior data. These single-slot directions commute with the preceding projections. The sum over just the blocks using a given direction is bounded by its full cost.
+
+Use Lemma~\ref{competitor} with the exterior measurements just specified. In particular for a remaining $j$-site component, rescale its weight between $\kappa^{-1}I$ and $\kappa I$ with $\kappa=\exp(C_H'j)$. The $\kappa^2$ comparison costs only a polynomial by Lemma~\ref{volume}. Earlier block projectors on which a particular data direction remains available fix only its complementary slots. This proves (O19) for direct blocks by summing over $M$ and applying Lemma~\ref{contact}.
+
+For a compiled block one extra step is essential. Its pair trace gives the correct marginal, but microscopic terms whose effects cancel in that trace can still touch data. Pinch by the classical labels, all base row signs and the two pair labels per occurrence. They commute with the microscopic weight and have bounded supports, so the squared cost is \(O_H(\mathcal G_\sigma)\) by the same projection comparison. At fixed base labels the pair distribution is product, with all four probabilities at each pair uniformly positive at fixed input. Average the pinched reader in these conditional probabilities and lift it by identity on the pairs. This is unital CP on the pinched algebra. Its extra squared cost is at most the sum of conditional one-pair variances by the commuting product projections. Each variance is bounded by the squared commutators of pair matrix units, by writing differences of the corresponding diagonal entries. Base projections commute with the pair units and taking diagonal pair blocks is contractive for this comparison (each difference is an entry of the commutator of the original reader). Thus the reader differs from the lift of a base reader by squared norm \(O_H(\mathcal G_\sigma)\). Its lifted base gradient is bounded by \(O_H((1+N)\mathcal G_\sigma)\) by the triangle inequality, bounded right multiplication from Lemma~\ref{contact} and \(O_H(N)\) directions. The lifted norm uses exactly the reduced Gibbs state. Use (O19) on the base reader with that state. The comparison of correlations first uses the microscopic norm for the reduction, then the actual intermediate state traced over pairs. All operations on readers are unital CP and preserve contractions. No reduced dynamics is postulated.
+
+Here is the conditional-variance step in detail. In a base block fix the other pairs and denote the four diagonal reader entries on this pair by $O_i$, with conditional probabilities $p_i$. They act on the base multiplicity with a common normalized weight $W$. Then
+\[
+ \begin{aligned}
+ \sum_i p_i\left\|O_i-\sum_jp_jO_j\right\|_W^2
+ &=\tfrac12\sum_{ij}p_ip_j\|O_i-O_j\|_W^2\\
+ &\le \tfrac12\sum_{ij} p_j\|
+ [|i\rangle\langle j|,O]_{ij}\|_W^2.
+ \end{aligned}
+\]
+The indicated block of the microscopic commutator is exactly the difference compressed to the base projection and fixed spectator labels. Sum against their weights, using block orthogonality, then sum over the pairs. This proves the claimed cost even for a reader correlating the pairs. If the lifted average is $\bar O$, the bound on its gradient follows by expanding $[X,\bar O]=[X,O]+[X,\bar O-O]$ for each local $X$. Left multiplication costs $\|X\|$ and right multiplication costs the constant of Lemma~\ref{contact}. For a Pauli permuting row-sign blocks the covariance in Lemma~\ref{competitor} gives the same conclusion. No effective evolution of the reduced marginal is needed.
+
+For products, average all pairs conditionally first, leaving the other blocks as spectators. The reduced state is exactly the product of reduced Gibbs weights. Then use product masks and the tensor product of the component pinchings. In the squared norm the losses of orthogonal product projections add as upper bounds. The finite block count costs only a constant. Lemma~\ref{measure} now proves the claim.
+\end{proof}
+
+\subsection{Decision on the promise}\label{o10}
+For each block choose the field budget inside the bounds in Lemma~\ref{contact} as well as the mask tests. Use Lemma~\ref{grid} separately with a split of $r$. Return \yes{} if any winning color has a protected pair, and \noans{} otherwise. At the chosen physical perturbation the two answers are exclusive by the common contact. The promise transfers that answer to the input. All finite constructor tests can use the supplied certificates, with a default for malformed strings. For bare algebraic lists enumeration of matching presentations gives only a semidecision procedure. This proves the algorithmic assertion of Theorem~\ref{A}.
+
+\subsection{The robust promise has both answers}\label{o11}
+
+\begin{lem}[Two robust centers and stability of the four-dimensional face code]\label{pinned}
+At suitable fixed design constants there are binary blocks with each answer on a small full ball, even allowing perturbations of prescribed bounded range. In the positive block the ordinary four-dimensional face code on $A$ gives thermal storage. The same stability holds for the isolated code with all rows enabled at sufficiently large dimensionless reward.
+\end{lem}
+\begin{proof}
+Take \(k=1\), one binary bit, one doubled array, the ordinary generators, \(l(+)=1,l(-)=0\), ungated stars and gated cubes with radius-two boxes, and no auxiliary tables. Take a fixed sufficiently large dimensionless \(J\) satisfying (O5) for all equalities and rows. Add the onsite reward \(P1_{s=s_0}\), with \(P\) larger than twice the sum of all the other dimensionless norms at a site plus an arbitrarily large fixed constant. Choose the common design \(\beta\ge P\), so all terms are normalized. The order of choices is permissible also for Section~\ref{o3}. We prove robustness for arbitrary perturbations of prescribed fixed range, in particular coefficient changes and arbitrary onsite fields. The radius here may depend on that range.
+
+Use (O6)--(O7) for the arbitrary perturbations with fixed bounded enlarged balls. Sum the perturbations at anchors chosen in their supports, so their norms obey the incidence bound even with many terms per site. Join mask anchors close enough that distinct components have disjoint operator supports and no original row meets two of them. If a union of whole mask components of size \(j\) is removed, the original positive weight is at most \([2p/(1-p)]^j\) times the new weight in operator order. This follows before the common outer exponentials by the spectral estimate and disjointness. In particular a specified set of \(t\) anchors is included with probability at most \(\alpha^t\), with \(\alpha\) arbitrarily small. Remove the components meeting those anchors. At total size \(j\ge t\) there are at most \(2^j(g+1)^{2j}\) choices by starting each tree at the first still-uncovered required anchor and summing compositions of \(j\). Sum the geometric tail, choosing \(p\) first and then the norm radius by (O6).
+
+For prescribed cells off the enlarged mask supports, at fixed mask the probability they all have the wrong color is at most \(e^{-(P-C_J)t}\), with \(C_J\) twice the other incident reward norm. In the diagonal spin trace change the wrong bits to right ones. The middle operator is untouched on those spins and the two data Hamiltonians commute in the original common rows. The exponential comparison hence holds against the positive middle operator. Each mask anchor can cover boundedly many sites, and each site has boundedly many possible covering anchors. Assigning witnesses and summing gives, for every prescribed set of \(t\) sites,
+\[
+ \Pr(\text{all wrong or covered, site by site})\le \zeta^t
+\]
+with \(\zeta\) as small as needed. This uses a conditional wrong-bit bound off the specified cover and the mask probability just proved. Choose \(P-C_J\) and \(p\) accordingly.
+
+For \(s_0=-\), mark covered sites and wrong uncovered sites. Join marked sites at a fixed distance large enough to connect every mask factor and every term support. Tree counting gives largest component \(O(\log L)\) with probability \(1-o(1)\). Pinch spins only off the cover, and \(X_A,Z_B\) at the remaining unmarked sites. All registers on the cover remain available for the component diagonalizations. Every remaining factor meets at most one component and the condition numbers obey Section~\ref{o9}. The test uses the exterior block alone. The proof of (O19) and the channel comparison give NO.
+
+For \(s_0=+\) use the ordinary full \(A\) syndromes directly, with no controlled change of basis. We give the extra estimate needed because an arbitrary perturbation need not commute with these syndromes. Let \(J'\) be any prescribed binary 1-boundary of \(j\ge1\) defective edges on the primal or dual lattice. If at least half its rows fail to be enabled on \(A\), at least \(j/(2B_0)\) distinct wrong spins are required among at most \(B_1j\) cells, where \(B_0\) bounds incident boxes at a cell and \(B_1\) bounds box size. This costs at most \(2^{B_1 j}\zeta^{j/(2B_0)}\). The estimate is a spin-only event. Otherwise flip all the indicated \(A\) signs by a Pauli filling of \(J'\), gaining at least \(Jj/2\) in reward.
+
+To justify that comparison in the presence of masks, enclose the support of each size-\(t\) mask component in a box of radius \(C t\) about an anchor, including a margin for row fillings. Delete the component if the box meets \(J'\) or is too large to lift in a chart of spans \(<L/3\). For the remaining middle operator the trace on each joint projector of \(s,a,b,\bar b\) is unchanged by the sign flip. Indeed expand the middle factors on separated supports in Pauli strings and the spin diagonals. A nonzero trace requires the total \(A\) string to be a product of \(A\) rows by projector expansion and Pauli orthogonality. Each component's \(A\) part then commutes with every row, since no row touches two. Its two binary surfaces are closed and fit in a lifted box. Contracting the box on the two lattices writes both as products of rows in that box with the fixed margin. None uses \(J'\). Thus the filling commutes with these parts and acts trivially on \(B\). This proves trace equality for every contributing term, including joint row relations. The deleted-mask comparison applies to the positive event projector before taking this trace.
+
+All possible deletions cost at most
+\[
+ \exp\!\left(j\sum_{t\ge1} C' t^4 C_1^t[2p/(1-p)]^t\right).
+\]
+Indeed a deleted component of size \(t\) has a root within \(O(t)\) of a specified edge, with a tree-walk count \(C_1^t\). For an oversized box the whole torus also has \(O(t^4)\) sites. Drop exclusions between the possible deletions to bound their product, summing residual masks by (O7). With small \(p\) the exponent is at most \(j\). The probability for the enabled alternative is at most \(e^{-(J/2-1)j}\). This argument charges no area of a filling.
+
+Every connected syndrome component is a cycle. If it is not itself a boundary, its homology vector is in the span of the others since the entire syndrome bounds. At most four others suffice to complete a boundary. Thus a component of size at least \(\eta L\) has a boundary witness of at most five connected sets with total size \(j\ge\eta L\). Their number at \(j\) is bounded by \((CN)^5(j+1)^5 C_2^j\) by tree walks. Choose \(J\) and then the wrong-spin bound to beat this count in both alternatives. The error is exponentially small. Apply the box decoder of Section~\ref{o8} directly to \(A\). Its exact thermal adjustment was included there precisely so no symmetry of arbitrary fields is needed. This gives YES uniformly in the small closed ball. Both constructions have common contacts by Lemma~\ref{contact}. All smallness choices here concern finite constants, independent of \(L\).
+
+For the isolated code drop the spins and the second array. The mask estimates and trace argument are identical with every row enabled. More explicitly, choose a basis Pauli supported on each separated component. In the joint projector trace its product can contribute only if its $X$ part lies in the coboundaries of edge cochains and its $Z$ part in the boundaries of cube chains. Each local part centralizes all generators, hence satisfies the local closedness equations. Dual and primal contraction within the retained boxes then gives these representations component by component. Changing the prescribed signs multiplies the trace by the product of their characters on these local representations, all equal to $+1$ because the representations avoid the deleted rows. The Pauli implementing the syndrome shift bijects equal-rank joint projectors, so the gain applies after summing unchanged multiplicities. For removed components the operator inequality is valid against every positive joint projector by congruence with the common exponential. This justifies the bound without expanding any deleted middle matrix in signed coefficients. The same decoding and thermal correction finish the isolated case.
+\end{proof}
+
+This supplies both answers in Theorem~\ref{A}. For a single unshared block at coexistence, a positive increment of the reward $1_{s=a}$ selects any previously stable $a$. Its supporting slope was at least $1-100\delta$ by the restricted-trace argument. A different stable color at a positive increment would supply slope at most $100\delta$, contrary to monotonicity. For shared blocks the nonreference fields can also move the pressure by terms even in the applied fields. The grid construction allows such terms.
+

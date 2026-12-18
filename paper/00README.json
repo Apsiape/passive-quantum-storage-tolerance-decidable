@@ -1,0 +1,52 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/cells.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/flags.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/ordered_checks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/pairing.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/sign_checks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/template.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/tiles.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/winding.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/words.py",
+      "usage": "ignore"
+    }
+  ]
+}

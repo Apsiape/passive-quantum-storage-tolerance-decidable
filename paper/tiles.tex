@@ -1,0 +1,46 @@
+\section{A fixed computation with a movable input bond}\label{tiles}
+A tile has up to six ports. A nonblank port asks for the identical color on the reverse port of its neighbor. The ordinary bonds point right and up. The third points $n$ places right, where $n\ge2$ is the only input. We give the finite rule in factored form so that the choices of machine, states and padding are explicit.
+
+\paragraph{Unary machine.}
+Use a program on three initially zero natural number registers. At address zero start executing triples $(o,a,b)$, with addresses starting at zero. Opcode zero accepts. Opcodes 1 through 3 increment the indicated register and go to $a$. Opcodes 4 through 6 test the corresponding register, going to $a$ if zero and otherwise decrementing it and going to $b$. We use programs with all targets in range.
+
+This suffices to simulate a binary tape, including blank input. Store two stacks of bits in two registers, nearest bit least significant, with the current square at the front of the right stack. Beyond significant bits read zeros. Push $c$ by draining a register to the spare with two increments per unit, adding $c$ and restoring from the spare. Pop by attempting two decrements at a time, incrementing the spare once per completed pair. The failed decrement indicates the parity and restoring the spare gives the quotient. After popping the current bit, moving right pushes the written bit on the left. Moving left pushes it back on the right, then pops the left and pushes that bit on the right. The finite control remembers the popped bits. An unconditional branch can increment and immediately decrement. Any finite alphabet can use fixed binary blocks, with the blank block all zeros. A finite prefix writes any finite input. A halting decider for these programs would therefore decide whether a binary machine halts on its own description. Applying it inside a machine that loops precisely on the predicted halts gives the diagonal contradiction.
+
+Encode the successive fields by nesting $(v,w)\mapsto 2^v(2w+1)$ from the end, starting with an arbitrary natural tail. Pad by increasing that tail until $n$ exceeds any prescribed computable bound. A fixed interpreter with registers numbered 0 through 9 keeps $n$ in 0, the address in 1, simulated registers in 2 through 4, a cursor in 5, scratch in 6 and the three fields in 7 through 9. All but 0 start empty. Copy 0 to 5 via simultaneous accumulation in 6 and restoration. Consume the address, skipping three fields per unit. For a field repeatedly pop a low bit by the two-decrement procedure above. Count zeros in its destination until the first one, leaving the residual cursor. For skipped fields discard the count. Read three fields, clear the cursor and dispatch by consuming the opcode one unit at a time. Carry out the operation, clearing the unused target and moving the chosen target into 1. Iterate or accept. The unused tail is never interpreted on the indicated programs.
+
+Use tape symbols with masks $4,1,2$ for the permanent left marker, register 0 and work. Register 0 occupies consecutive input bits. Register $j>0$ uses work bits at indices $j-1+9i$, $i\ge0$. A value is an initial string of ones on that track. Begin each instruction at the left marker. Advance to the track origin, scan with the indicated stride, and on increment set the first zero. On decrement branch on an initial zero, otherwise back up one stride from the first zero and clear that one. Return to the left marker. All offsets and strides are finite countdowns. The accepting state idles there. The blank variant prefixes the machine with $n$ successive writes of an input one while moving right and then a return. Here the program is part of the alphabet and there is no long bond.
+
+\begin{table}[ht]
+\centering\small
+\caption{Complete tile rule. Take every choice passing all rows. An absent neighbor has no port. A letter is a tape symbol with an optional head state.}\label{tiletable}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.55cm}p{11.95cm}@{}}
+\toprule
+Factor & Choices and tests\\
+\midrule
+Column, row & Choose $L,M,R$ and $B,M,T$ respectively. Mark exactly $(L,B)$. Horizontal forward pairs are $LM,MM,MR$, vertical pairs $BM,MM,MT$. Choose each neighbor status subject to these pairs. Only outward sides at endpoints are absent.\\
+Window & Choose three letters $(l,x,r)$ with at most one head. Use the outside sentinel exactly at the missing horizontal neighbors.\\
+Update & Compute $y$ by the one machine step on the window. Only a central head rewrites $x$. Attach the next head precisely if its destination is central. Reject a central move through a sentinel. At $(L,T)$ require the accepting head on $x$.\\
+West, east & Carry the ordered column pair, common row, respectively $(l,x)$ or $(x,r)$ in left-to-right order, and the bottom scan flag if present.\\
+South, north & Carry the ordered row pair, common column and respectively $x$ or $y$.\\
+Bottom left & Start head, symbol 5. Send flag $U$ right and a single long port right.\\
+Bottom middle & No head. Allow exactly $(U,1,U),(U,0,A),(A,0,A)$ in incoming flag, symbol, outgoing flag order. Only $(U,0,A)$ receives the long port.\\
+Bottom right & Receive $A$, symbol zero, no head. All long ports other than the two specified are absent.\\
+Blank variant & Replace the three bottom rules by symbol 4 with prefix head at left and zeros without heads elsewhere. Omit flags and long ports.\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+
+\begin{lem}[Lift, leftmost mark and input]\label{rect}
+A finite connected component of matched tiles with every used port paired in the plane is a single accepting rectangle, with exactly one mark. This holds on a torus of side $L$ for a component of $j$ tiles with $2j(n+1)<L$. In the blank variant it suffices that $4j<L$. Conversely a halt gives such a finite rectangle, embeddable for all large $L$.
+\end{lem}
+\begin{proof}
+Lift by paths in a spanning tree. Each additional edge closes a walk of length at most $2j$ with coordinate increments at most $n$, or one in the blank case. Its displacement is a multiple of $L$ and hence zero under the respective bounds. This lifts every matched edge simultaneously.
+
+Ignore long bonds for a moment. A horizontal run has to end in both directions by finiteness. Every intervening status forces both neighbors. The copied row status forces either an entire adjacent run or none, and the copied column statuses give that run the same endpoints. Iteration gives exactly a rectangle. Horizontal overlaps make its windows consistent. Vertical colors and the no-escape test propagate exactly one head from the prescribed start, with the genuine infinite-tape evolution on the used squares. The top left checks acceptance.
+
+In the long-bond version choose a rectangle whose mark is leftmost among all marks in the component. Its unique bottom delimiter lies strictly inside that row. Its incoming bond comes from a mark strictly to its left on the same row. A different rectangle would have to start strictly left of our mark, since no other bottom left can occupy a square between it and the delimiter. Hence the sender is our mark. The delimiter is exactly $n$ steps away, so the input has $n$ ones. Both long ports are exhausted and connectedness excludes further rectangles. In the blank version ordinary connectedness already suffices.
+
+For the converse take a width beyond all visited squares and the delimiter, leaving at least one further blank, and extend the accepting idle run to height at least three. Read off all colors, with the common statuses and flags. This pattern pairs every one of its used ports internally. Thus in a test that pairs uses of the same variable, exterior selectors cannot disturb any pair. In a test also forbidding unmatched incoming uses, leave an empty buffer of all graph neighbors. Both prescriptions fit on all sufficiently large tori.
+\end{proof}

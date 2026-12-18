@@ -1,0 +1,404 @@
+
+\section{Winding words in four dimensions}\label{r1}
+Why do the preceding winding constructions need five dimensions? A protected three-dimensional slice in four dimensions has just one transverse coordinate. Its successive labels form a cyclic word. A local test in that coordinate has a finite window for each presentation. A two-dimensional slice would restore a plane of indices but a degree-two obstruction on that slice has top degree, where a separated point defect need not admit a compact primitive. These observations motivate a further class decision and leave the general four-dimensional question open.
+
+The temperature convention changes here. The inverse temperature is fixed for each input at or above a computable design bound for its stencil. It can be supplied as a rational number.
+
+\begin{mainthm}[A decision for winding rows]\label{D}
+For the four-dimensional presentations of Section~\ref{r2} at their design temperatures a total algorithm separates the robust promises for any rational radius $r>0$. It uses only the center or a weak uniform reward for color zero. Both robust answers occur on small full balls.
+\end{mainthm}
+The part specific to four dimensions is a finite count of the possible actions of \emph{closed paths} on the six logical bits. In particular, it works when neither the existence of a local tile nor the appearance of a nonzero winding on its own answers the storage question. The successful paths may involve the entire system of equations. The algorithm allows competing cyclic words of equal entropy, period effects in the side, and an arbitrarily small positive limiting fraction of sectors with a protected qubit. It does not assume independent trials, or a low activity bound on the winding alphabet.
+
+Here is the decision rule. The vector spaces, input and proof follow below.
+
+\begin{enumerate}
+\item If the ordered register is present, reward its designated color 0 very slightly. If that color does not enable the data cube checks, answer NO. With no ordered register, go straight to step 2.
+\item Count valid cyclic winding words \(N_L\), including the global homology equation. Count among them \(D_L\) on which the attainable loop actions span a \emph{proper} subspace of \(\mathbb F_2^6\).
+\item Answer YES if \(\limsup_L D_L/N_L>0\), and NO otherwise.
+\end{enumerate}
+
+The comparison in step 3 is decidable for every presentation. A positive limsup need only contradict loss on a subsequence. If it is tiny it need not certify fidelity above $f_*$ at the probe without the promise. This distinction is why the reader below transmits a classical bit on the remaining sectors.
+
+\subsection{Presentations}\label{r2}
+
+Use the ordered cubical product, box contractions and chain map $D$ of Section~\ref{w2}, now on three-slices of a four-torus.
+
+\emph{The data.} Put a qubit on each face of a four-torus \(T\). Use the edge stars \(X(\delta p)\) for elementary edge cochains \(p\), and cube boundaries \(Z(\partial c)\). Write \(\xi,z\) for their binary signs, 0 favorable. They commute by the boundary identity. Precisely the following signs occur
+\[
+ \xi\in {\rm im}\,\partial_2,\qquad z\in {\rm im}\,\delta_2 .
+\]
+Indeed a relation in either family is a kernel vector of its defining map, and trace expansion of the sign projectors retains just the identity relations, separately for each type. Thus allowed signs have equal rank. Adding \(Z\) on representatives of the six coordinate two-cycles gives rank one, since the number of remaining qubits is \(\dim\ker\partial_2-\dim{\rm im}\,\partial_3=6\). Logical \(X\)'s are given by dual cocycles.
+
+\emph{The winding registers.} Use any of the four stacks of coordinate three-tori, one stack per omitted axis. At position \(i\) in a stack put finitely many classical one-forms \(a\) (primary bits on edges) and private one-forms \(b_j\). Use a finite translation-invariant list of sums \(P_j\) of ordered products of two primary forms at offsets in this same stack. Translate arguments to a common slice by the stack displacement. Each monomial uses distinct slots, counting positions as part of the slot. Impose one failure bit per indicated cell
+\[
+ u=\delta a,\qquad v_j=\delta b_j+P_j(a).
+\]
+Allow any further such polynomial \(Q\) per stack and set
+\[
+ J(a)=\sum_{\text{stacks},i}D(Q_i(a)),\qquad y=\xi+J(a).
+\]
+Use a penalty on every \(u,v,y\) bit. Without an ordered register penalize all \(z\) bits too. Empty lists and zero polynomials are permitted. All these are commuting failure projectors.
+
+\emph{Optional ordered register.} Use a color \(s\) with \(q\ge2\) values at every site and an arbitrary Boolean function \(l\) of it. Penalize inequality on ordinary nearest-neighbor bonds. Add a shadow array of classical face bits, whose cube parities are \(\bar z\). At each cube use the penalty 1 on mixed colors of its eight vertices. On a common color penalize \(z\) if \(l(s)=1\), and \(\bar z\) otherwise. This replaces the previous \(z\) penalty. The two cube-sign spaces have exactly the same multiplicities up to a common scalar by linearity of the shadow map. The shadow bits are measured individually. One may include a uniform nonnegative reward for color 0.
+
+Optionally include the following classical table at each position, with independent binary signs on bonds of the coordinate 1,2 planes, one sign per bond and port color, shared by its endpoints. Its Boltzmann factor is
+\[
+ 1+\sum_t p_t(s_x)\prod_{e\ {\rm used\ by}\ t}\epsilon_{e,c(t,e)} .
+ \tag{R1}
+\]
+Here \(p_t\) is either a constant \(w_t\ge0\) or \(w_t 1_{s_x=0}\), and \(\sum_t w_t\le 10^{-5}\). A type offers at most one color per incident bond. Missing ports contribute 1. All lists are finite. Use the negative logarithm divided by \(\beta\) as the physical energy, with rational \(w_t\), or the rational-energy implementation in Section~\ref{r9} for the machine subclass. All entries are effectively specified. The term is strictly positive as a weight. No restriction on sign reads by physical probes is imposed.
+
+\emph{Normalization and design tests.} Give the basic penalties a common energy \(1/C\). For example take \(C\) equal to twice 1 plus twice the sum, over anchored templates, of their numbers of site arguments, counting repeats. Extra reward strengths are at most \(1/C\) each and are included in this count. For (R1) take \(\beta\ge C\). Thus every norm is at most 1 and the sum incident to a site is at most 1. Write \(B=\beta/C\). Require \(B\) sufficiently large by the effective tests below. All geometric constants for a given stencil are allowed to depend on that stencil. They are independent of \(L\). The required bound is computable before specifying a temperature or running a machine.
+
+Use the experiment of Section~\ref{experiment}. The commuting probes below have common contacts by Lemma~\ref{contact}, taking the commuting probed Hamiltonian as center. Every choice of design threshold in the next estimates is an effective inequality on the supplied supports and alphabets.
+
+\subsection{The two counts}\label{r3}
+
+For a flat primary write \(h_i\) for its three-component period vector, suppressing slot and stack. Replace ordered products in \(P,Q\) by exterior products. Call the resulting maps \(P^H,Q^H\). The valid words obey
+\[
+ P_j^H(h)=0\ \text{at all positions},\qquad
+ \sum_{I,i} D_I Q_i^H(h)=0\quad\text{in }H_1(T).
+ \tag{R2}
+\]
+Here and below \(D_I\) on classes means complement in the slice with axes \(I\), followed by inclusion. The zero word always works. Assign also one bit \(\lambda_i\) per primary. In a monomial \(a_i a_j\) replace the product by
+\[
+ \lambda_i h_j+\lambda_j h_i .
+\]
+Denote this replacement by a superscript \(m\). Define
+\[
+ {\cal W}(h)=
+ \Big\{\sum_{I,i}D_I Q_i^m(h,\lambda)\ \Big|\ 
+                  P_j^m(h,\lambda)=0\ \text{everywhere}\Big\}\subset H_2(T).
+ \tag{R3}
+\]
+This is an image of a kernel of binary linear maps for each \(h\). The count \(D_L\) tests \(\dim {\cal W}(h)<6\).
+
+\begin{lem}[Counting labeled cyclic words]\label{words}
+Both $N_L$ and $D_L$ are accepted word counts of effective finite automata for all sufficiently large $L$. Positivity of $\limsup D_L/N_L$ is decidable without a promise.
+\end{lem}
+\begin{proof}
+\emph{Effective counting.} Synchronize the four stacks just for reading a word, by reading all indices \(i\) together. At each letter the alphabet is fixed. A finite automaton remembers the whole initial and trailing stencil windows, checks all interior conditions, and checks wraparound on closing, accumulating the four parity bits of (R2). Ignore a finite prefix of small sides. For each of the six basis targets in (R3) allow guessing the entire bit string of \(\lambda\), with the analogous local tests and a six-bit accumulator. Determinize by storing the set of possible current states, including initial-window information. Intersect the six target languages, complement within the valid language, and count accepted words by paths in the deterministic machines. This counts labeled words once regardless of witnesses or smaller periods.
+
+For clarity here is an elementary method of comparing the two counts. Each is \(u A^L v\) for a nonnegative integer transition-count matrix and fixed nonnegative vectors. Their generating functions are rational by the geometric matrix series. Take a common multiple \(p\) of all simple cycle lengths in the two graphs. Each residue subsequence has matrix \(A^p\) and an adjusted terminal vector. Every cyclic vertex has a self-loop there. Delete vertices not on a start-to-finish walk. In each cyclic strongly connected diagonal block \(M\) some power is strictly positive by padding paths. We give the spectral detail so that a possible cancellation on one residue is accounted for.
+
+For a strictly positive matrix \(K\), maximize \(t\) subject to \(Kx\ge tx\), \(x\ge0,\sum x_i=1\). Compactness and the column-sum bound give a maximum. If a coordinate is strict, \(Kx\) is a strictly improved positive competitor after normalization. Thus \(x>0,\ Kx=tx\). In the norm \(\max |z_i|/x_i\) the operator norm is \(t\). Equality for an eigenvector of modulus \(t\) requires all phases and scaled magnitudes equal by strict positivity, and bounded normalized powers exclude a Jordan block there. Apply this to \(M^a>0\). Its Perron line is invariant under \(M\), which acts by a positive number \(\rho\) there. This is the unique eigenvalue of maximal modulus of \(M\). The left eigenvector is positive by the same argument. Entries of \(M^k\) therefore grow as positive constants times \(\rho^k\). In the trimmed graph a fixed pair of paths into and out of any such block gives that growth as a lower bound with a fixed shift. Hence the reciprocal of the largest \(\rho\) is a genuine pole and the only pole of least modulus. Acyclic graphs instead give polynomials. After cancellation the order of the pole gives growth \(c k^{a-1}\rho^k\), \(c>0\), by expanding its principal part. All comparisons are exact polynomial operations. For example isolate positive real roots by first removing repeated factors by gcd, recursively isolating derivative roots and bisecting monotone intervals, using gcd to detect equality. Compare pole location and order for the two subsequences. A nonzero limsup is precisely equality of both on some residue. The denominator never vanishes.
+
+In five dimensions the indexing set for a three-slice is already a plane. Reading letters then requires an unbounded window for even nearest-neighbor vertical equations. Nothing in this argument replaces that window by a finite one.
+\end{proof}
+\subsection{Why the words have the claimed weights at positive temperature}\label{r4}
+
+We first use the commuting probes of Section~\ref{r1}, including zero. Classical assignments and bare signs have a positive counting law with common rank. The \((a,b,\xi)\) law and the cube/color law factor, since the allowed bare signs have independent image constraints. The first has weights
+\[
+             e^{-B(|u|+|v|+|y|)} .                                   \tag{R4}
+\]
+Without colors one can include \(z\) with the analogous weight. A failure position carries one or more nonzero entries, counting the position once.
+
+\begin{lem}[Linked defects at the commuting probe]\label{rrepair}
+Conditional on any occurring failure decoration with small groups, the repaired word is uniform on (R2). Estimate (R5) holds for specified small groups on the all-small event and for simultaneous deletion of all large clusters, with $k$ the total mass.
+\end{lem}
+\begin{proof}
+Here are details for linked defects. They also specify a choice of effective thresholds. Use ordinary maximum distance, and let \(R\ge 10\) contain every stencil, support, offset, and one further product-rule collar, increasing it for the fixed extensions considered later. Join failure positions within \(100R\) into atoms. Give their sites collars of radius \(10R\) (one may start with \(R\) ten times the needed stencil). Distinct collars are separated. An atom of \(k\) positions and all required fillings in its layers fit in a box of radius \(b k\) centered on a marked point, say \(b=10^5 R\). Use tight coordinate boxes for the actual fillings, split by layer and by ordinary connected support of the differential. Join atoms at distance at most \(K\min(k,k')\) between marked sets, \(K=10^5 b\), into groups. A group of mass \(m\), the sum of its atom sizes, has diameter at most \((100R+2K)m\), by following a simple tree path. Use a group box radius \(b' m\), \(b'=10^5 K\). For the two-level box calculation call a group small if its mass is below $L/(10^5 b')$. For deletion join groups at distance at most $K'\min(m,m')$, $K'=10^5 b'$, into clusters. Set $\eta=(10^{10}K')^{-1}$. A cluster is small if its mass is below $\eta L$. The all-small event for (R5) means that every cluster is small. These loose numbers allow the fixed enlargements below. When an atom's primitive reaches a different group's collar, the primitive's curvature is outside the latter atom's entire box. Indeed otherwise the distance is at most \(2b\) times \emph{both} masses and they are joined.
+
+When all groups are small, \(u\) splits into closed ordinary pieces, since \(\delta u=0\) is local. Take fixed compact one-form primitives \(d_i\) per such piece, using a rule determined solely by the piece. Write
+\[
+                    \widehat a=a+\sum_i d_i,\qquad h=[\widehat a].
+\]
+In particular this repair does not use a hidden expansion variable. The necessary local consistency conditions are that \(P(a)+v\) be closed and \(J(a)+y\) a cycle. Their classes, when consistent, are exactly those of \(P(\widehat a),J(\widehat a)\). To prove this, remove the primary curvatures of one group by adding its primitives. On the collars of all other atoms the change can be canceled by gradients. Integrate each contributing primitive on the other atom's box, as justified by the two distance tests above, and extend its potential from the collar vertices by zero. For a primitive missing the collar use zero. The corrections are simultaneous on disjoint collars and supported in the removed group box with room to spare. Drop the \(v,y\) failures of that group. The new consistency equations hold near every retained failure by agreement, and elsewhere by the product rule and flatness. The differences are closed with compact support, of degrees two on three-slices and one in chain degree on \(T\), so have zero class. Repeat, noting that the extra changes were gradients. If included, each \(z\) piece is already a compact closed three-cochain in four dimensions. This proves the assertion and (R2).
+
+Conversely, change the repaired periods to \emph{any} other valid word by adding closed shifts to the primaries. On each small group box take primitives of these shifts and cancel them on the atom collars by one gradient per variable, extending from the prescribed disjoint collars. Consistency is preserved at failures and automatic elsewhere. The preceding class calculation gives existence of all \(b\) and of the required bare sign. With the failure decoration fixed, this change is a translation independent of the free original gradients. At fixed \(a\) the number of \(b\)'s is the product of the kernel sizes of \(\delta_1\), independent of the right hand sides. The same holds in reverse. Thus \emph{conditional on every occurring all-small failure pattern the law of \(h\) is uniform on (R2)}.
+
+For deleting a specified small group keep the same \(h\), use the removal just proved, and count by the same translation and kernel argument. The remaining groups do not change. For deleting all large clusters simultaneously, retain the local curvature primitives of the small groups and take any fixed primitive for the deleted curvature, which is exact by subtraction. This defines old flat periods even in this case. For each proposed old and new word the change is a translation. To install any valid new word use flat representatives plus the retained primitives, adding the old free gradient. For this comparison first erase the small constituent groups inside the discarded clusters by Lemma~\ref{prune}, using the removal above with only individual consistency collars. Incorporate their compact primitives in the fixed deleted primitive. On each retained group box the subsequent change is closed by the separation proved there. Correct on collars as before. Consistency then follows, and the class calculation on the remaining groups suffices. The cost of all old words relative to valid words is at most \(2^{a_0 L}\), where \(a_0\) is the number of primary period bits per synchronized letter. This crude bound is affordable here since the total deleted mass \(k\ge\eta L\). It needs no estimate of the number of extensions of a broken tile. Consequently for specified deleted positions the ratio to the unrestricted output weight, allowing all decorations, is at most
+\[
+           \left[2^{d_0+a_0/\eta} e^{-B}\right]^k                     \tag{R5}
+\]
+where \(d_0\) counts available failure slots at a vertex. The extra period factor is only needed once in the large deletion. For specified disjoint small groups on the no-large event one gets the product estimate by iteration.
+
+Delete all large clusters together. After the preliminary erasures a retained group of mass $m<\eta L$ is at distance $>K'm$ from every remaining deleted source. Thus every retained calculation box misses the sources still to be erased. This is the separation used for simultaneous deletion. A small cluster can be deleted one group at a time, since no outside reads need to be preserved beyond the consistency collars, and each small group deletion preserves $h$. With $k\ge\eta L$ for the large deletion, the cost $2^{a_0 L}$ is absorbed exactly as in (R5). The conditional uniformity for period changes alone required only small groups. In all estimates below use this three-level convention, enlarging the counting and box constants accordingly.
+\end{proof}
+\emph{Counting details and thresholds.} Rooted group shapes have at most \(A^k\) possibilities for an effective \(A\). For atoms traverse a tree twice using steps from the radius \(100R\) ball. For groups root the tree of atoms, order children by attachment position in the parent walk, record the number attached at each position in unary, and attach a child of size \(j\) by an offset in the radius \(Kj\) ball. Record the root in the child as that endpoint. Ordered tree parentheses and delimiters cost a constant per position. Since \((2Kj+1)^4\le(2K+1)^{4j}\), this gives an exponential bound. For example \((10^3(1+K))^{100}\) suffices per position for both levels, by using a walk of at most \(2k\) steps, unary lengths and at most \(20k\) binary delimiters. This same counting step can be iterated once more with a larger joining constant.
+
+For later use enlarge a set of mass \(k\) to a ball of radius \(Hk\) about its root, \(H=100 b'\) here. Include fixed adjacency margins in \(H\). A simple path of intersecting balls of total mass \(j\) has diameter at most \(4Hj\). Subsequent offsets cost at most \((1+4H)^{8j}\) over the path, and mass compositions cost at most \(2^j\). Choose \(B\) so the bracket in (R5) times \(A\,2(1+4H)^8\) is less than \(e^{-10}\). The large-cluster sum, allowing \(L^4\) roots for each mass at least \(\eta L\), is exponentially small. With no large cluster, summing paths shows that except with probability \(O(L^4 e^{-c t})+O(e^{-c L})\), every enlarged connected union has diameter below \(t\). In particular individual groups have logarithmic mass with probability \(1-o(1)\). For the storage argument take \(t\) a sufficiently small constant times \(L\). Any subset of marks with the same grouping rules is dominated by the original groups. Indeed merging only increases the masses used in the minimum. A fixed enlargement of the ball constant covers changes of root. All these estimates work under the true marginal after summing other variables.
+
+In the last estimates use $H=10^7 K'$ and $A=(10^3(1+K'))^{300}$ for the extra level. Increase $B$ to satisfy the displayed strict test with these replacements. Any group at or above the two-level box cutoff lies in a large cluster.
+
+\subsection{The ordered switch}\label{r5}
+
+This section is only needed with the optional register. Expand (R1) and sum the unbiased signs. A surviving selection uses at most one type at a position and matches every used port with the same color at the other end. Its weight is the product of \(w_t\)'s with any specified color-0 pins. This is an exact positive sum even though the physical sign table has products of either sign. Fix the type selection for now.
+
+Write each bond or cube factor as \(e^{-B}[1+(e^B-1)1_{\rm success}]\). An open bond identifies its colors. An open cube identifies all eight colors and imposes a zero on the chosen parity. Use connected components for all these identifications, including isolated sites. In the cube-sign count one may sample both sign arrays as parities of uniform independent face strings. This gives exactly the required uniform distributions by the linear image counts. Open cube rows of distinct components have disjoint face slots because each face base is one of the identified vertices. Within a component all rows test the same array. Therefore the rank cost of any open list is \(2^{-{\rm rank}}\), with rank exactly that of its ordinary cube rows, \emph{independent of every component color}. This is why the gate includes all vertices and has a penalty on a mixed cube.
+
+Write \(h_0\ge0\) for the dimensionless reward including the probe. A component of size \(v\) has color sum \(e^{h_0v}\) if pinned and \(e^{h_0v}+q-1\) otherwise. Merging up to eight components costs at most a factor \(q^8\), even if pins are present. One extra cube increases rank by at most one. Thus conditional on the other opens the probability of any particular missing bond or cube is at most
+\[
+                         \epsilon=2q^8/(e^B-1).
+\]
+It follows by iteration that prescribed missing tests cost at most \(\epsilon\) per test. The bound survives averaging over the type selections.
+
+Here is a direct geometric argument. Mark the base of each missing bond or cube. A specified set of \(k\) marked bases costs at most \((8\epsilon)^k\). Group by adjacency within 20 and enlarge each size-\(k\) group to a box of radius \(H_s k\), \(H_s=1000\). The counting argument of Section~\ref{r4} gives an exponential diameter tail for connected unions with a fixed margin, and an exponential mass tail for individual groups. In addition the total volume of the boxes is less than \(L^4/10\) with probability tending to 1. To see this, take \(A_s=41^8\) as a tree-walk bound. Require
+\[
+ 8\epsilon A_s\,2(1+4H_s)^8<e^{-10},\qquad
+ \sum_{k\ge1}(1+2H_s k)^4 (8\epsilon A_s)^k <1/100 .
+\]
+The latter is an elementary rational series in \(8\epsilon A_s\). For fixed cutoff \(m\), expand the exponential moment with parameter \(t>0\) of the volume from groups of sizes \(\le m\), using a factor \(1+(e^{t v_k}-1)1_{\rm group}\) for each candidate, \(v_k=(1+2H_s k)^4\). Incompatible selections vanish. For compatible ones use joint marked-site bounds and upper bound the resulting sum by the unrestricted product. Its log is at most \(L^4\sum_{k\le m}(8\epsilon A_s)^k(e^{t v_k}-1)\). For sufficiently small fixed \(t\) this proves an exponential tail at \(L^4/20\). For the rest use the expectation bound and let \(m\) increase after taking the limsup.
+
+Outside the boxes all vertices belong to one component. Indeed take the indicator of any component. Its differential is supported on missing bonds, hence is a sum of separately closed one-forms on the marked groups. When all boxes are small take compact primitives in them. The indicator minus their sum is constant. Thus the vertices outside cannot be distinguished by any component indicator. Call the common component the large component. It contains over \(9/10\) of the vertices with probability \(1-o(1)\). We also need an exponential or superpolynomial estimate for the majority under a local edit. One can obtain it directly by taking \(m=\lceil\log^2 L\rceil\), \(t=(1+2H_s m)^{-4}\) in the moment bound. Then \(e^{t v_k}-1\le 2t v_k\), and the probability of a group larger than \(m\) is superpolynomially small. All estimates here are uniform in the chosen pins.
+
+At positive \(h_0\) the large component takes color 0 except with superpolynomially small probability. This proves the selection used by the algorithm, by choosing any positive onsite reward within the given budget. Regardless of the selection, in the exterior color \(c\) all different-color sites are inside the boxes. If \(l(c)=1\), every nonzero \(z\) cube is in those boxes with a fixed collar, since outside the cube is open with that color. If \(l(c)=0\), every enabled data cube lies within that collar. In particular any connected collection of these exceptional cubes, including adjacency through a common face, has logarithmic diameter with probability \(1-o(1)\), and diameter below any fixed small fraction of the side with superpolynomially high probability. The majority color and the observed \(z\), or actual enabled cubes, suffice for decoding. The expansion need never be measured.
+
+\subsection{A locally consistent decoder}\label{r6}
+
+The following proves both the storage implication and the lower bound used to exclude loss. Suppose the majority enables the data cubes, or there is no ordered switch. For each auxiliary take compact primitives of the connected pieces of
+\[
+                    v_j+P_j(a)+P_j(\widehat a)
+\]
+and add them to \(b_j\) to obtain \(\widehat b_j\). The displayed cochain is closed since it equals \(\delta b_j+P_j(\widehat a)\). Its support is within the failure boxes and stencil copies. Hence each small connected piece is separately closed and can be filled. Now \(\delta\widehat b_j=P_j(\widehat a)\). Similarly
+\[
+                  \xi+J(\widehat a)=y+J(a)+J(\widehat a)
+\]
+is a cycle. Fill its connected pieces by face chains. Fill the dual cycles of \(z\) separately for the \(X\) correction. Use the same deterministic tight-box choice for identical components throughout. It remains to choose a filling of \(J(\widehat a)\), which exists by (R2).
+
+\emph{Transport.} At fixed \(h\) consider the finite graph of flat primary representatives and corresponding auxiliary solutions. An edge changes primaries by gradients \(\delta f_i\), one slot at a time, and changes auxiliaries by the following insertions plus arbitrary gradients. In a product replace the changed slot by \(f_i\) and use the other factor at its current value. The sum of the insertions has differential equal to the change of the polynomial by the product rule. Include the potential choices as edge data, and allow any succession of these operations. Transport a filling of \(J\) by adding the duals of the \(Q\) insertions. Start arbitrarily in each connected component.
+
+On a loop, interchanging consecutive substitutions in different slots changes the insertion sum by the differential of the double insertion, by expanding the product rule. This is a statement about the polynomial sum, so reordering does not require a prescribed intermediate auxiliary. Repeated substitutions in the same slot add. The total potentials are constants \(\lambda_i\) since their gradients vanish. The class of each insertion sum is the mixed expression of Section~\ref{r3}. Since the auxiliaries returned, all the \(P^m\)'s vanish. The possible ambiguity of the transported filling, modulo boundaries, therefore lies in \({\cal W}(h)\). In particular parallel edges are covered. Choose any deterministic path to define the reader.
+
+On a proper-span word choose a linear functional on \(H_2\) vanishing on \({\cal W}\) and nonzero on some basis cycle \(e_j\). Complete it to a dual basis with \(e_j\) as the first primal basis element and the other primal elements in the kernel. Read the corresponding logical pair \(Z(e_j),X(\text{functional})\) after the corrections. Here \(Z\) commutes with all the ambiguity and the logical \(X\) commutes with it by the choice of functional. On a full-span word read just a fixed logical \(Z\) after correction and send its value in the computational basis. An arbitrary fixed cut at small box diameter defines regularity, with the reader sending \(I/2\) on rejected labels. All these operations are CPTP. Use arbitrary classical and shadow bits and all bare signs as measured labels. Corrections need not be efficiently computable.
+
+\emph{Local correctness, including the destination.} Take as sources the labels for which the primary pieces and the unions covering the residual supports above are small, all repaired equations hold, and the cube and majority tests of Section~\ref{r5} pass in the enabled color. Use actual sizes of supports and tight boxes, with a source diameter cutoff \(\alpha L\) and a more generous reader cutoff. These source tests can be imposed on observed labels, since Sections~\ref{r4}--\ref{r5} give sufficient events. Without a switch, \(z\) is included in Section~\ref{r4}. A basis edit inside a ball of diameter \(\alpha L\) changes only the primary curvature pieces meeting that ball with a fixed margin. All their old pieces are small, so newly merged or split pieces and both sets of tight-box primitives fit inside a box of diameter \(O(\alpha L)\). Untouched pieces cancel. In each affected slice the change of repaired primaries is a compact closed one-form, hence a gradient with a compact potential and unchanged periods. The residual supports and \(z\) change only in this enlargement with a fixed margin. Apply the same argument once more to their components. The resulting auxiliary differences minus the insertions are closed in small boxes, hence gradients. The local insertions therefore realize an edge of the transport graph. These are finitely many enlargements independent of the number of slices touched, since all share the same ambient edit box. Choose the reader cutoff first below the lifting radius, then \(\alpha\) sufficiently small for these enlargements and for preservation of the majority. The destination is regular. These statements use neither small mass of the destination nor a conditional probability estimate there.
+
+Modulo the loop ambiguity, the composition of old correction, edit and new correction is supported in a small ambient box and has zero bare signs. Its \(Z\) part bounds and its \(X\) part is exact by Section~\ref{r2}. It acts as a scalar after standard correction. Thus if \(\Psi\) is the reader on observables, \(O_i=\Psi(\sigma_i)\) for the three Pauli matrices, and \(P\) is the source projector, then
+\[
+                            [O_i,A]P=0                                  \tag{R6}
+\]
+for any matrix supported on the edit ball. Expand on classical matrix units and data Paulis to see the identity, without summing any norm estimates over that expansion. On full-span blocks the two absent Pauli images are zero at both endpoints.
+
+\emph{At the commuting probes} the Gibbs state is scalar per measured block. The preparation \(E(\rho)=2\sqrt\sigma\,\Psi(\rho)\sqrt\sigma\) is CP and trace preserving since each Pauli image has trace zero per block, and gives the exact required thermal mean. The Bell overlaps on the two regular cases at time zero are 1 and \(1/2\), respectively, by the three Pauli correlations with transposes on the reference. The exceptional case contributes \(1/4\). Thus at the enabled probe the initial overlap equals
+\[
+                         \frac12+\frac{D_L}{2N_L}+o(1).
+ \tag{R7}
+\]
+If some majority colors are disabled with nonnegligible probability, condition on the color, using \(1/4\) on disabled blocks. The first-sector count is independent of this conditioning.
+
+For the dynamical conclusion subtract from each generator piece left multiplication by its value on identity. The subtractions sum to zero and at most double the norms. Each short supported map is a sum of left and right multiplications. Carry \(O_i\) across the right factors using (R6). The resulting map on \(O_i\) vanishes on the source. Its Gibbs norm is bounded by its full cb norm times the square root of the exceptional weight. Long pieces use the tail. Stationary unital CP propagation contracts this norm by Schwarz, so integrating the instantaneous generator on the fixed observable gives \(o(1)\) drift over every polynomial horizon. In the joint state Cauchy--Schwarz uses just the stationary thermal marginal. In the case of several majority colors allow the reader to reject the disabled ones identically. On strong-majority disabled sources it then vanishes at both endpoints, so they incur no error in (R6). This proves (R7) throughout the horizons at the enabled probe. A positive limsup contradicts the loss promise on a common contact for infinitely many sizes.
+
+\subsection{The converse by paths of polynomial cost}\label{r7}
+
+Work first at the commuting probe. Pinch observables by individual classical bit or slot labels and all bare signs. Call this projection \(E_0\). Its loss in squared Gibbs norm is at most \(C_2{\cal G}_\sigma(O)\). Indeed the pinchings are commuting orthogonal projections as the generators commute with the weight. Their squared losses add as upper bounds and are controlled by commutators with local diagonal unitaries or bare checks, by averaging phases. Telescope each such unitary in single-site factors. For any bounded-support prefix \(U\) one has \(U\sigma U^\dagger\le C_3\sigma\) by canceling all disjoint commuting terms and bounding the remaining condition number. This gives the stated inequality by Cauchy--Schwarz, finite-dimensional onsite basis comparison and bounded incidence. Likewise \({\cal G}_\sigma(E_0 O)\le {\rm poly}(L){\cal G}_\sigma(O)\) by the triangle inequality with the one-site comparison. Write \(O'=E_0 O\).
+
+\begin{lem}[Two paths to polynomial loss]\label{rpaths}
+If the majority disables the cubes with probability $1-o(1)$, or the majority enables them and $D_L/N_L\to0$, a complete logical pinching satisfies (R8) at the commuting probe. In the absence of the color register use the enabled case.
+\end{lem}
+\begin{proof}
+\emph{Disabled majority.} The logical \(X\)'s may be represented by dual coordinate two-planes. For a fixed representative join its faces when incident to the same enabled data cube. Components with more than one face have ordinary diameter \(O(\log L)\) on the good event of Section~\ref{r5}, in a lifted patch of the plane. Each component's full flip preserves the enabled cube signs since the whole plane does and each enabled cube meets at most one component. Apply \(X\) on one component at a time, sweeping rows in the patch. In a partial row prefix only cubes crossing the moving cut can change. They touch one of a bounded number of rows in the patch, hence number \(O(\log L)\), even with holes. No stars or other tests change. Singletons obey the same bound. The prefix weight ratio is polynomial. The controls are just the unchanged color labels. The paths implement all six logical \(X\)'s, with no assumption on the winding word.
+
+\emph{Full span.} Fix the first solution of (R3) for each desired coordinate membrane, in a fixed order. Sweep each selected primary once, completing that slot before moving to the next. In the selected slice partition vertices by the groups of primary curvature marks only. One batch per group comprises the vertices in its fixed collars, translated as necessary to include all partners read by the product rules. Equivalently take vertices in the slice within the collar radius of any position of the group, choosing the initial stencil margin large enough for the offsets. The rest are singleton batches. A batch has \(O(k)\) vertices for mass \(k\) (take mass one for a singleton). Its indicator \(f\) is constant on the relevant stencil of each curvature piece. Change the selected primary by \(\delta f\). For a partner \(a\) use
+\[
+     (\delta f)a=\delta(fa)+f u_a,\qquad
+     a(\delta f)=\delta(af)+u_a f .
+\]
+For the corresponding auxiliary add the insertion \(fa\) or \(af\) and the fixed primitives of the included pieces of \(u_a\). The same expression dualized gives the data \(Z\) faces for a \(Q\) monomial. Thus at the end of a batch \emph{all failures are unchanged}. In a monomial the partner is never the slot being swept.
+
+Over a complete slot the primary returns and each increment sums to its repaired partner. Over all slots the resulting auxiliary increments are closed with zero class by (R3). Undo these gradients by individual vertex moves, which preserve all failures at completion. The data \(Z\) now has exactly the desired class. This proves the attainability direction, including words where closing the path requires many different primaries.
+
+Use the following fixed compact primitive for every connected curvature piece. In the complementary three-dimensional chain picture split the cycle into closed walks by following unused edges. Project along one coordinate at a time to a fixed coordinate in the tight box. Sweep each successive edge to its projection by unit faces. The boundary during a strip has unswept and projected edges and at most two connecting paths with a bounded extra incomplete edge strip. Its mass is \(O(k)\) and the construction takes \(O(k^2+k)\) steps, since the original piece is connected of size \(O(k)\). Repeat on the projected walk. This is a box contraction even for repeated projected edges. Use this same primitive in the word definition. Implement a batch by its \(O(k)\) local increments and these strips one piece at a time. Finished or waiting pieces expose \(O(k)\) edges altogether. During the one unfinished piece the same bound holds. Only differentials of the auxiliary increments or boundaries of data increments are charged. On the good event \(k=O(\log L)\), the weight of every prefix relative to its source is between \(L^{-c}\) and \(L^c\). Multiplying penalties over completed batches would be incorrect. Each completed batch costs exactly zero. The total length is polynomial.
+
+\emph{Congestion.} At completed batches the primary curvatures and periods are invariant. The order, selected slots and batches can be reconstructed from them. Given these data, a completed primary change is a fixed translation. Auxiliary and data increments are computed from the primaries alone. The undo gradients at the end can also be computed from the restored primaries. Therefore completed steps can be reversed. Inside a batch, given the destination primary data, guess the primary difference since the last completed batch. There are only polynomially many possibilities, by the rooted shape bound in Section~\ref{r4} for logarithmic mass, the polynomial number of roots, and at most exponentially many subsets of the fixed collars per mass. Include a polynomial choice of step indices. Recover the preceding completed primaries, recompute the path, and reverse all increments. This bounds the number of source labels per intermediate label by a polynomial. The same holds for the disabled sweep by fixed controls. Sector ranks are constant and the action inside each sector is unitary.
+
+For a group of mass $k\le D\log L$ write $s_l$ for a prefix image of label $s$. A completed batch exposes no changed failures. In the unfinished batch the collar flips and the single moving strip give
+\[
+ \log\frac{w(s)}{w(s_l)}\le B C k,\qquad
+ \#\{s:s_l=s'\}\le L^{4+2u}\!\left(C+\sum_{j\le D\log L}A^j2^{C j}\right).
+\]
+Here $L^u$ bounds the number of steps. It exists since there are $O(L)$ primary slots of slices, $O(L^3)$ vertices per slice and polynomial work per strip and final gradient. The two indices allow for batch and within-batch positions. The shape and collar subset reconstruct precisely the possible primary difference, after which reversibility gives at most one source. In the disabled case the unchanged color labels determine all cuts so the prefix is already injective at each index. For that case use the separate $O(\log L)$ bound on the cut length. These bounds control the trace on full label sectors without enumerating logical states.
+
+\emph{Comparison.} For each source sector telescope the commutator of the full product with \(O'\), bounding its squared norm by length times the sum of the elementary squared commutators evaluated on prefix images. Take the trace on that sector and sum with source weights. At a fixed step replace each source weight by at most \(L^c\) times the destination weight. The preimage bound and the sum over all single-slot directions at that destination bound the result by a polynomial times \({\cal G}_\sigma(O')\). The product agrees with the standard logical up to a stabilizer, which commutes with \(O'\). This calculation never differentiates the rule for choosing a path.
+
+In the disabled case average by the six logical \(X\)'s. In the full-span case average by the six logical \(Z\)'s. In either case the average \(P_*\) is a product of commuting orthogonal projections also restricted to good labels. The squared loss is at most a quarter of the sum of the six squared commutators. On bad labels use the norm bound 2 for the difference after the whole average on a contraction. When the majority is disabled with high probability or when \(D_L/N_L\to0\) with enabled majority, this gives for \(\Delta=P_* E_0\)
+\[
+          \|O-\Delta O\|_\sigma^2
+                \le L^{c'} {\cal G}_\sigma(O)+o(1).                   \tag{R8}
+\]
+The choice of which of the two averages to use is fixed by the branch. Its range after pinching is diagonal in a rank-one refinement, since the six logical generators complete the bare labels. Thus \(\Delta\) is unital CP with commutative range, entanglement breaking in the state picture.
+\end{proof}
+
+Lemma~\ref{measure} with a single weight proves loss. In step 1 use an arbitrarily small positive field within budget, ensuring a majority of color zero. If there is no register use the center. At this one probe, (R7) or Lemma~\ref{rpaths} rules out the opposite robust answer. The promise gives Theorem~\ref{D}'s decision.
+
+\subsection{Full-ball examples and a strengthening for the winding part}\label{r8}
+
+For the lists \emph{without} the optional register, and with the larger effective temperature bound below, the same count has an additional interpretation. At a sufficiently small computable radius, uniformly throughout the full ball,
+\[
+\begin{array}{ll}
+ D_L/N_L\to1 &\Longrightarrow\ \text{storage},\\
+ D_L/N_L\to0 &\Longrightarrow\ \text{loss}.
+\end{array}
+\]
+In fact the fidelity in (R7) is attainable through every polynomial, up to \(o(1)\). The radius can also allow any fixed additional interaction range specified before choosing the constants. The algorithm for the entire class did not need this strengthening.
+
+\subsubsection{Positive weights for arbitrary perturbations}\label{r8.1}
+
+Write \(H'=H+V\) and use one perturbation anchor per vertex, assigning each term to an incident site. Each anchor has total strength at most \(r\). The interaction picture centered at the midpoint of the imaginary-time interval gives
+\[
+ R=e^{\beta H/2}e^{-\beta H'}e^{\beta H/2}=\sum_S R[S],
+ \qquad
+ \|R[S]\|\le\lambda^{|S|},\quad
+ \lambda=\exp(\beta r e^{\beta I})-1 .
+\]
+Here \(S\) records the distinct anchors present, \(R[\varnothing]=1\), and \(I\) bounds the sum of incident ideal strengths on one anchor stencil. Indeed differentiate the interaction-picture exponential and iterate, conjugating each insertion by the commuting ideal terms meeting its support for imaginary time of absolute value at most \(\beta/2\). The ordered simplex and the multinomial count give the displayed exponential for each anchor used at least once. Each coefficient is Hermitian by finite differences on sets of allowed anchors. Disjoint separated parts factor by interleaving their orders.
+
+Use a graph connecting anchor stencils at a fixed sufficiently large distance that enlarged insertion supports of different components are disjoint, no bare check touches two, and no ideal term or one further ideal conjugation of a touching check connects two. For instance use ten times the sum of diameters plus ten, increasing the base \(R\) of Section~\ref{r4} (the geometric constant, distinguished here from the matrix) to include this graph. Let its maximum degree be \(g\). Put
+\[
+ R_M=\sum_{S\subseteq M}p^{-|S|}R[S],\qquad
+ W_M=Z^{-1}p^{|M|}(1-p)^{L^4-|M|}e^{-\beta H/2}R_M e^{-\beta H/2}.
+\]
+Then \(\sum_M W_M=\sigma\). For positivity take \(p<1/2\) fixed, then require
+\[
+              \sum_{j\ge1}\big[(g+1)^2 2^{g+1}\lambda/p\big]^j<1/4 .
+\]
+Indeed expand over separated connected components of \(S\). For \(i\in M\) subtract \(R_{M-i}\), then right multiply by its inverse. The terms correspond to a connected set through \(i\), times the matrix on \(M\) minus its closed neighborhood, times that inverse. Inductively each deletion ratio or inverse ratio for smaller sets has norm at most two. A size \(j\) neighborhood deletion costs at most \(2^{(g+1)j}\) by telescoping, and tree walks bound the number of choices by \((g+1)^{2j}\). The difference from identity of the ratio has norm below \(1/4\), proving the inductive bounds and invertibility. Scaling each insertion by a parameter from zero to one proves positivity by continuity. A mask component of size \(j\) has spectrum between \(2^{-j}\) and \(2^j\) for its middle factor.
+
+Pinch \(W_M\) on primary, auxiliary and bare signs, calling the result \(\tau_M\). For small mask components the result is scalar on each label sector. In a Pauli expansion the surviving terms must centralize the signs separately on each component, by separation. A small supported centralizing Pauli is a stabilizer up to phase by the box fillings of Section~\ref{r2}. Thus the label weights, up to common factors, are
+\[
+ (p/(1-p))^{|M|}e^{-B(|u|+|v|+|y|+|z|)}
+       \prod_{A\subset M\ {\rm component}}\rho_A,\qquad
+                      2^{-|A|}\le\rho_A\le2^{|A|}.
+ \tag{R9}
+\]
+Each factor reads classical values on its support and signs of \emph{supported} stabilizers. A filling used to evaluate a sign can extend outside the support. For a large component bound its middle factor by the scalar upper bound before pinching, leaving separated retained factors intact.
+
+\subsubsection{Retaining the reads}\label{r8.2}
+
+\begin{lem}[The conditional law with masks]\label{rmask}
+For the winding rows without colors the conditional uniformity of Lemma~\ref{rrepair} holds with the mask included and all clusters small. For a small cluster on the all-small event or for all large clusters together the cost per deleted mark is at most $2^{d_0+2+a_0/\eta}\max(e^{-B},2p/(1-p))$.
+\end{lem}
+\begin{proof}
+Include mask anchors among the marks. Use the clusters and cutoff $\eta L$ of Lemma~\ref{rrepair}, with $b''=10^5K'$ and $H=100b''$ for probabilistic enlargements. Use the tree encoding once more, for instance \(A=(10^3(1+K'))^{300}\). Replace the bracket of (R5) by
+\[
+         2^{d_0+2+a_0/\eta}\max(e^{-B},2p/(1-p)).
+\]
+Require the same geometric smallness, first taking \(B\) large and \(p\) small. All constants in this argument can use the enlarged stencils from the start.
+
+Here are the additional trace details needed for the deletion estimates. For a change \(\alpha\) of primaries on a retained atom's calculation box, suppose that no deleted failures occur there, \(\alpha=\delta g\) there with \(g=0\) on its collars and those of directly joined atoms where needed, and \(\alpha=0\) near the other retained failures in that box. Translate collars and calculation boxes to all slots in the local expressions. On the box transgress as in Section~\ref{r6} with the potentials \(g\). The changes of \(P+v\) and \(J+y\) are a differential or boundary of the insertions plus residuals with one factor \(g\) and one primary curvature. This follows by the product rule without assuming flatness. The insertions vanish near the atom. The residuals vanish near it and near its direct neighbors and are separately closed on each remaining entering atom by consistency and separation. For the chain sum use ambient chain closure. Any nonneighbor whose residual enters the test box is much smaller by the minimum rule, and its residual fits with its filling in a tenfold enlargement, disjoint from the original inner collar. More explicitly the distance is at most \(2b k\) for atom size \(k\) but greater than \(K\min(k,k')\), so \(k'<2b k/K\) and its filling reaches at most \(b k'\) from its marks. Use the larger calculation box for the potentials throughout. Thus the changes admit local primitives or fillings vanishing on the inner reads. Subtract that primitive from any global \(b\) change and integrate the remaining closed one-form in the box. A gradient extension from the inner vertices now preserves all required auxiliary edges. These corrections are simultaneous on disjoint collars. For a supported \(X\) stabilizer \(\delta p\) with \(p\) chosen in the box, pair the change of \(\xi\) with \(p\). The local filling pairs to zero with \(\delta p\). For supported \(Z\) use the local bounding chain and the unchanged \(z\) in the box.
+
+For word changes every shift is closed in each group box. Cancel potentials on the group's collars by a global gradient as in Section~\ref{r4}, using a \emph{common} primitive for the whole group there. This ensures the zero constants required above even at other collars within the group. At a retained atom the larger calculation can use this primitive plus the global gradient potential. For simultaneous deletion first apply the compact single-group operation below to the small constituents in the large clusters, as in Lemma~\ref{prune}. Pending collars missed by the primary primitives keep their original consistency, even inside the compact envelope. Any pending residual entering a retained atom's test box is filled on its own smaller box by the nonneighbor argument above. Only after these erasures is every retained group farther from the remaining deleted marks than $K'$ times its mass, so that this same local calculation applies.
+
+For small-cluster deletion erase its groups one by one. Start with the primary primitives of a group of mass \(m\), cancel individually at other waiting atoms as in Section~\ref{r4}. For retained outside groups of mass \(d\) within \(10b'm\) of this group, \(K'\min(m,d)<11b'm\), hence \(d<11b'm/K'\). The entire retained group calculation box misses the erased sources by the minimum rule. Use a common primitive there and cancel on \emph{all} its collars. These corrections stay within a fixed enlargement of the original group box, since the original change lies within \(bm\) of the marks, individual corrections only need reach contributing collars, and the extra common boxes have radii at most \(11(b')^2m/K'\). More precisely only common boxes meeting the initial support need a nonzero potential, and \(11b'/K'<1/1000\). Thus changes, including compact solutions for the closed differences, can be taken inside radius \(2b'm\) from the removed group root before the last auxiliary trace adjustments. Far retained groups see those compact changes nowhere on their supports. The closer ones have the local calculation above. In this argument distance to a group means distance to its marked set, so even a large outside atom whose box reaches the change does not require a correction if the compact solutions miss its reads. The same reasoning covers deleted \(z\), using compact primitives. For counting auxiliary solutions it suffices to exhibit one solution with the retained values, since the size of the kernel of restriction of closed forms to those edges is independent of the right hand side.
+
+All primary translations in these comparisons can be fixed by the positions, curvatures and proposed periods, independently of the free gradient bits. With those fixed, the other counts agree at fixed retained reads. Dropping deleted reads only increases the available count. Use the upper bounds for discarded mask components, all of which are contained in discarded clusters. The prescribed-set estimate and path counts of Section~\ref{r4} now apply, including conditional uniformity on (R2) for each occurring all-small pattern. This proves the required probabilities for label measurements on the \emph{actual} Gibbs state by summing the positive expansion. In particular multiplying onsite insertions to arbitrary order has already been included.
+\end{proof}
+\subsubsection{The thermal mean}\label{r8.3}
+
+Use exactly the reader in Section~\ref{r6}. Its sources have superpolynomially small complementary probability. On each block use its logical Pauli where present and the zero operator where that observable is absent. For a full-span block with only \(Z\) present, an auxiliary anticommuting \(X\) need not be protected. We therefore check the trace effect directly. On every small mask the label diagonal is scalar on logical sectors by (R9), and the remaining mask weight is exponentially small. Thus \({\rm Tr}\,\sigma O_i\) is exponentially small. By (R6), \(\|[H',O_i]\|_\sigma\) is superpolynomially small by summing incident local bounds. In the energy basis the scalar mean-value inequality gives
+\[
+ \|[\sqrt\sigma,O_i]\|_2^2
+ \le(\beta^2/4)\sum_{j,k}(\sigma_{jj}+\sigma_{kk})
+        |E_j-E_k|^2 |(O_i)_{jk}|^2 ,
+\]
+which is superpolynomially small by Hermiticity. For \(T(\rho)=2\sqrt\sigma\,\Psi(\rho)\sqrt\sigma\) put \(G=T^*(I)\), \(\gamma=1/\max(1,\|G\|)\). The channel
+\[
+ E(\rho)=\gamma T(\rho)+{\rm Tr}[(I-\gamma G)\rho]\,\sigma
+\]
+is CP, trace preserving and has exact thermal mean, since \({\rm Tr}\,G=2\). Its adjustment is negligible by the trace bound. Commuting \(\sqrt\sigma\) through each \(O_i\) in the initial correlations gives \({\rm Tr}\,\sigma O_i^2+o(1)\). These squares are the corresponding label projections, so (R7) follows. The drift proof is unchanged.
+
+\subsubsection{Paths with masks}\label{r8.4}
+
+\begin{lem}[A full-ball converse]\label{rcoherent}
+With no color register, $D_L/N_L\to0$ implies loss throughout a sufficiently small computable full ball. The comparison permits a fixed extra word range specified before the radius.
+\end{lem}
+\begin{proof}
+Here the loss hypothesis is \(D_L/N_L\to0\). Use the paths in Section~\ref{r7} on the scalar blocks of \(\tau_M\). Include mask anchors with primary curvatures in the grouping for batches. Good controls require logarithmic group mass (with the fixed cutoff from the preceding estimates), full span and the following extra geometric test. For every fixed \(D\), with probability \(1-o(1)\), every lattice walk of length at most \(D\log L\) sees \(O_D(\log L)\) total mass of distinct masks whose boxes meet the walk. One may use boxes enclosing the whole local sign calculation of each mask component and of connected graphs of auxiliary reads. Indeed each such box is within the corresponding enlarged parent cluster ball. For a fixed walk, assign each candidate cluster to its first qualifying vertex. There are at most \(A^k(2Hk+1)^4\) choices per mass \(k\) there. Expand the exponential moment as in Section~\ref{r5}, using the specified-cluster estimate with the extra factor \(e^k\). It is bounded on the all-small event by a constant to the number of vertices. Sum over \(L^4\,8^{O(D\log L)}\) walks and increase the logarithmic mass cutoff. Smaller sets used for paths may be tested using just the masks, since their connected read graphs are in single atoms and the parent balls and summed mass dominate them. The length constant is fixed after the logarithmic single-group cutoff. None of the combinatorial smallness choices depends on it.
+
+A completed indicator change is zero on primary mask reads. Consider the auxiliary increment on a mask-read graph in atom \(j\). All required edges of the graph lie on the constant part of \(f\). If its value is zero, the insertion misses the graph. Any included primitive reaching it has its curvature outside the graph's box. Otherwise both distance tests of Section~\ref{r4} would join the atoms. Therefore this increment on the graph is a gradient. If the value is one, use the complementary indicator instead. The two increments sum to the repaired partner, closed and locally a gradient. On data a supported stabilizer \(\delta p\) sees zero by exactly the same test. With \(f=0\) near the mask, the insertion misses \(\delta p\) and a dual curvature primitive contributing to its pairing would need both to reach \(\delta p\) and to have boundary reaching the local \(p\). For \(f=1\) complement, since the sum is a cycle. The \(z\) signs are unchanged.
+
+Cancel the auxiliary gradients on the required edges as follows. Fix a spanning forest of all mask-read edges per auxiliary. At \emph{every} step normalize the accumulated auxiliary increment by the gradient setting tree edges to zero, with root potential zero. This operation is linear. A changed tree edge updates the potential on one subtree of \(O(\log L)\) vertices. Implement it by single-slot moves, paying \(O(\log L)\) temporary changes, including the mask components reading those vertices, which lie in the same atom by the initial collar choice. Off-tree changes need no potential update. Between updates the only nonzero reads are on graphs with a nonzero circulation. A box of such a graph must meet the differential of the increment, by box integration. At the end of a batch all reads are restored by the preceding paragraph. The pure gradients left after all slots have zero increments on read edges. Undo by batching vertices connected by these edges, where the potential is constant, and using singletons elsewhere. Completed batches again preserve every weight factor.
+
+For an unfinished batch, the explicit insertions and primary changes touch only its collar. Each finished curvature primitive capable of affecting a circulation or a supported data sign must meet the read support and have differential or boundary in its box, hence charges only masks in that batch's group. For the \emph{one unfinished} primitive the moving boundary fits a walk of length \(O(k)\). The original connected piece has a tree walk of that length in its layer, its successive projections have the same bound and the two connecting paths and incomplete strip add \(O(k)\). The mask test for walks bounds all affected reads and signs in this part by \(O(\log L)\) mass. Thus the dephased ratio is polynomial, including the factor \(4^{|A|}\) per affected mask. This estimates a moving contour, even if the filled area is much larger. Previous completed batches preserve the full weight. At a completed batch the primary increment is a gradient, so the curvatures, their fixed repair and the repaired periods are invariant. The mask is fixed, hence so are the groups, walk test and full-span condition. These controls recover the schedule. Forest corrections act only on auxiliaries and are determined by the primaries and mask, so the preimage argument of Section~\ref{r7} applies. This proves the logical \(Z\) average estimate on \(\tau_M\), with the exceptional term at most four times bad weight, for any block-diagonal contraction. Only regular masks with logarithmic component sizes are used here.
+
+Specifically, with $m_l$ the mass of reached masks, the bound is
+\[
+ \log\frac{w(s)}{w(s_l)}\le B C k+(\log 4)m_l\le C'\log L.
+\]
+Use the projected tree walks, connecting paths and collar walks of Lemma~\ref{prefix}. The forest update only uses the subtree and its incident reads, and the preimage estimate of Lemma~\ref{rpaths} is unchanged after increasing $u$. This is the argument of Lemma~\ref{forest} with ordinary three-slice boxes and no long ports.
+
+\par\emph{Coherent readers.}\label{r8.5}
+
+For such a mask use the Pauli algebra \(\mathcal A\) generated by all classical diagonal bits, bare checks, and full Pauli matrices on each slot of the enlarged middle supports. Then \(W_M\in\mathcal A\). We detail the estimate
+\[
+ \|O-E_M O\|_{W_M}^2\le {\rm poly}(L)\,{\cal G}_{W_M}(O)
+\]
+for a unital CP projection \(E_M\) onto its commutant. Assign each check touching a middle support to that component. Untouched generators are central. The assigned groups commute pairwise. Within each group choose anticommuting pairs, subtract their binary commutation pairings from the remaining generators and iterate. The pairs and the residual central generators give the whole algebra, with possible dependencies only among the central ones, as is seen by pairing back. Choose phases to make the generators Hermitian. In a joint central eigenspace the pairs generate independent full matrix factors and leave an identity multiplicity. Indeed the paired \(X\)'s identify all joint eigenspaces of the paired \(Z\)'s and supply matrix units.
+
+In that sector \(W_M\) is a scalar times a tensor product of positive matrices on the factors and identity on the multiplicity space. A function of the commuting signs in \(H\) uses noncentral generators from at most one group by the initial graph margin. At most \(O(|A|)\) such terms affect a group, so its condition number is \(e^{O(|A|)}\) by the middle spectral bounds. Pinch the center and average each factor in its normalized local state, lifting by identity. These are commuting orthogonal projections in the weighted norm. The center loss is bounded by commutators with its generating Paulis. For the loss of each weighted average use the tracial average as a competitor, compare norms on that factor alone by the condition number, then use commutators with the paired Paulis as for an ordinary tracial twirl. Sector bounds sum without paying the number of sectors. The paired generators preserve center sectors so their commutators can be estimated before pinching.
+
+Each generator here is local or a product on \(O(|A|)\) sites near one component. For every prefix \(U\) of its single-site decomposition,
+\[
+                    U W_M U^\dagger\le e^{O(1+|A|)}W_M .
+\]
+Sandwich by the inverse ideal Boltzmann half. The conjugated prefix uses only incident commuting terms and has norm \(e^{O(1+|A|)}\). Other middle factors commute with it by the graph margin. Use both spectral bounds for the remaining factor. For an individual local direction include any bounded number of components it reaches. This proves the polynomial estimate by telescoping, since the largest component has logarithmic size and the number of generators is polynomial.
+
+Set \(O'=E_M O\). Single-slot Pauli conjugations normalize \(\mathcal A'\), so \([P,O']^\dagger[P,O']\in\mathcal A'\) for these directions, and the traces against \(W_M,\tau_M\) agree there. The one-site prefix estimate and triangle inequality therefore give
+\[
+                  {\cal G}_{\tau_M}(O')\le{\rm poly}(L){\cal G}_{W_M}(O).
+\]
+Use normalized onsite Paulis as the full basis. The squared loss of the logical \(Z\) average on \(O'\) is unchanged between the two weights by the same normalizer argument. Let \(\Delta_M=P_* E_M\), using the scalar tracial average on irregular masks. These maps have commutative range, and their outputs commute with \(W_M\). Summing the estimates gives
+\[
+          \sum_M \|O-\Delta_M O\|_{W_M}^2
+              \le {\rm poly}(L){\cal G}_\sigma(O)+o(1)
+\]
+for Hermitian contractions. This uses the actual probabilities of the exceptions under (R9).
+
+Explicitly in the center sector decomposition of Lemma~\ref{masksector} the number of anticommuting pairs attached to a component of mass $j$ is $O(j)$. A scalar multiple of the weight in that factor lies between $e^{-Cj}I$ and $e^{Cj}I$. Apply Lemma~\ref{competitor} there, paying $e^{2Cj}$ in squared norm. The comparison is polynomial because $j$ counts anchors. Now Lemma~\ref{measure} converts these estimates into the claimed bound for every thermal reader. All radius restrictions, including that of Lemma~\ref{contact}, are strict inequalities at fixed input and admit effective rational choices.
+\end{proof}
+\subsubsection{Contact witness and examples}\label{r8.6}
+
+\emph{Examples outside the ordered list.} Take one stack, two free primaries \(a,b\), \(Q=ab\), no auxiliary equations. All of (R3) lies in the three-dimensional coordinate-slice subspace, so a protected qubit survives on every word. With the same rule independently in all four stacks the loop span is full with probability \(1-o(1)\). Before imposing (R2) each stack contains all unit values of \(b\) except with exponentially small probability by independent uniform sampling. Sweeping \(a\) supplies their duals. Conditioning costs at most 16 since for fixed \(b\)'s the global equation on the \(a\)'s is linear homogeneous with four outputs. This proves both robust verdicts. Even at zero perturbation the stars in these presented lists are tested against products of fluctuating primary bits, with no uniform ordered selector. The ordered template's rule of inspecting the enabled ordinary rows at one winning color would see the same cube protection on both examples. The algebra of closed paths is essential. This is a statement about presented lists, without a claim of inequivalence under arbitrary changes of variables.
+
+\subsection{Why the unperturbed problem here is already undecidable}\label{r9}
+
+\begin{prop}[Exact centers]\label{rcenter}
+At the specified design temperatures the center dichotomy is undecidable even within the presented winding rows with a color register.
+\end{prop}
+\begin{proof}
+Here is a rational-energy subfamily. Choose \(q\) with \(1-3/(4q)>f_*\). Give no uniform reward. Set \(l(0)=0\), \(l(s)=1\) otherwise. Use the one-stack two-primary example of Section~\ref{r8.6} on these very qubits. Fix an input program and construct a finite set of types for rectangular accepting histories on a blank one-sided tape. The halting set of such programs is undecidable. A decider would also handle a program with an input written by a finite prefix, and applying it to the program that on its own description halts just when predicted not to halt gives a contradiction.
+
+Use the blank-input variant of Table~\ref{tiletable} for the supplied finite program, with ordinary ports only. The bottom left pins color zero. All other coefficients are independent of the color.
+
+In any finite lifted component following horizontal and vertical ports forces a rectangle, by the copied statuses and endpoints. The bottom and successive rows then force a genuine computation. Conversely a halt gives a finite rectangle with padding. On a torus a port component of size below \(L/4\) lifts with all its edges by tree paths. At fixed colors the probability of a specified port component of size \(k\) is at most \((\sum_t w_t)^k\) by dropping the whole component and summing its labels. The same estimate holds conditionally on the opens and colors. A tree walk gives at most \(4^{2k}\) shapes per root. The bound holds also for sites connected by adjacency regardless of ports when dropping a whole such component. Thus the probability of any nonlifting component is exponentially small on fixed input.
+
+Without a halt the empty selection is consequently the only one needed up to exponentially small probability. Unpinned open components have uniform colors, so the large component is disabled with probability \(1/q+o(1)\). Equation (R7) and the disabled-block convention give fidelity \(1-3/(4q)+o(1)>f_*\) through all polynomial horizons. With a halt a pin occurs on the large component with probability \(1-o(1)\). To check this last point fix the opens and sum the colors. Every component containing pins pays exactly one factor \(1/q\) relative to unpinned, independent of how many pins. Select a constant times \(L^4\) disjoint translates of a fixed accepting rectangle having bottom left in the large component, by greedy removal of overlapping translates. Condition on absence of that precise accepting pattern at earlier translates. Clear all adjacency components hitting the next rectangle and insert the rectangle. Deletion cannot create an earlier prescribed occupied pattern, and the insertion is disjoint. All exterior ports still match. The ratio of total preimage weight to image weight is at most a fixed finite constant. For each possible first hitting site sum the rooted tree series \(1+\sum_{k\ge1}4^{2k}(\sum_t w_t)^k\), and pay the inverse of the positive rectangle weight and at most \(q\) for the new pin. Removing other pins could only increase the color sum. Thus each trial has conditional probability bounded below at fixed input. Missing them all is exponentially unlikely. Now Section~\ref{r7} gives loss. This proof needs no bound on how long a halting computation runs.
+
+For a rational implementation give each site a private uniform index among \(m\) types and one private fair sign. Pay a signed reward of rational magnitude \(\delta\) times the indicated port-sign product of its index. If the pin test fails use the fair sign instead of the product. Summing the private variables gives (R1) times a constant \(\cosh(\beta\delta)\), with \(w_t=\tanh(\beta\delta)/m\). Take \(\delta=10^{-6}/\beta\). All private registers are classical and included in the pinchings. This gives rational commuting projector-table energies, with a signed diagonal table of norm \(\delta\), at the supplied design temperatures.
+
+Thus the promise decision is on a class whose center dichotomy has a halting reduction. There is no radius claim for the nonhalting inputs of this reduction. Indeed the arbitrarily weak probe of Section~\ref{r5} defeats them. The four-stack and one-stack examples, in contrast, require no such probe for their classification.
+\end{proof}
+\subsection{A quantitative strengthening}\label{r10}
+
+\begin{lem}[The late polynomial fidelity]\label{ropt}
+Without colors, at the larger design bound and throughout the small full ball, the optimal thermal-write fidelity at sufficiently late polynomial times under any contact satisfying both tests is $\frac12+D_L/(2N_L)+o(1)$. The lower bound holds through every polynomial horizon and the upper bound at all times beyond one polynomial.
+\end{lem}
+\begin{proof}
+\[
+                   F_{\rm opt}(L,t)=\tfrac12+\frac{D_L}{2N_L}+o(1).
+ \tag{R10}
+\]
+
+Only the upper estimate needs further proof. On regular masks write \(P_M\) for the projector onto the successful full-span labels of Section~\ref{r8.4}. For each central sector \(C\) of \(\mathcal A\), use the number
+\[
+                   \theta_C=\frac{{\rm Tr}(W_M C P_M)}
+                                     {{\rm Tr}(W_M C)} .
+\]
+Here \(C\) lies in the diagonal algebra of bare and classical signs. Indeed a central Pauli is a product of an original sign and a Pauli supported on the middle supports. The latter must commute with all original signs, so is itself a product of original signs up to phase by the separated-component box argument of Section~\ref{r8.1}. These Paulis span the center by the pairing decomposition of Section~\ref{r8.5}. Thus \(C\) commutes with \(P_M\) and the numerator can equally be computed with \(\tau_M\).
+
+Use the map
+\[
+          \Delta_M(O)=\sum_C C\left[
+          \theta_C P_* E_M(O)+(1-\theta_C)E_M(O)\right] C .
+\]
+This maps into \(\mathcal A'\) and commutes with the weight. The first summands have commutative range, and their summed probability under \(W_M\) is precisely \({\rm Tr}(W_M P_M)\). Let \(D=E_M O-P_*E_M O\). In \(C\), \(D\) acts only on the multiplicity space, while \(W_M,\tau_M\) and \(P_M\) act on the matrix factor and as identity on that multiplicity. Indeed the dephasing projections belong to \(\mathcal A\). Therefore
+\[
+ \sum_C \theta_C^2 {\rm Tr}(W_M C D^\dagger D)
+ \ \le \sum_C\theta_C {\rm Tr}(W_M C D^\dagger D)
+ \ = {\rm Tr}(\tau_M P_M D^\dagger D).
+\]
+The right side is controlled by the polynomial gradient bound on successful labels alone. Thus the squared-error bound of (R8) holds for this partially measured map, with no proper-span probability charged as error. Use the scalar tracial map on irregular masks. For commuting probes take the label projectors directly as the central sectors.
+
+The resulting single comparison channel has a measure-and-prepare part and a remaining CP part. The latter's probability at the thermal input is precisely its summed \(W_M\) sector weight by the isometry in Lemma~\ref{measure}. After propagation, the first part contributes at most half its trace to Bell overlap, the second at most its trace. The gradient comparison costs \(o(1)\) as before. This proves (R10). Strict separation of its limiting residue values from \(f_*\) also answers the corresponding fidelity comparison without the promise. The case of equality at the threshold would require more than an \(o(1)\) estimate.
+\end{proof}
+

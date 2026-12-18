@@ -1,0 +1,86 @@
+
+\section{What patterned pressure measurements identify}\label{pressure}
+The winding example concerns a particular distribution inside one material. Could two different interactions have identical pressure responses to all weak fields? The answer uses spatially patterned complex Hermitian fields and allows noncommuting interactions.
+
+\begin{mainthm}[Identification up to a scalar]\label{F}
+Fix $\beta>0$ finite, any dimension and a common finite tensor structure. Let $H,G$ be periodic finite-range Hermitian interactions. If the thermodynamic log partition functions per site differ by a field-independent constant for every periodic pattern of complex Hermitian onsite fields of individual norm below some $r>0$, with arbitrarily large periods allowed, then $H_L-G_L=c_L I$ on every sufficiently large compatible torus. Equal absolute pressures give $c_L=0$.
+\end{mainthm}
+
+\begin{proof}
+Absorb $-\beta$ into interactions and fields for this proof. The allowed radius stays positive.
+
+\subsection{Uniform finite-volume consequence}\label{i1}
+
+For Hermitian \(A,C\) over \(\mathbb C\),
+\[
+ |\log{\rm Tr}e^{A+C}-\log{\rm Tr}e^A|\le\|C\|.
+\]
+Differentiate along the line and cycle the trace in the exponential derivative. Tile a large compatible torus by side-\(L\) boxes, repeating an arbitrary small field on one such box. Passing from the disjoint union of \(L\)-tori to the larger torus costs at most a constant times the number of sites divided by \(L\), since only terms near cuts change. The constant is independent of the fields. This also proves existence of the pressure for fixed periodic fields by comparing two sizes with a common multiple. Take the thermodynamic limit in the larger size. With \(F_L(X)=L^{-d}\log{\rm Tr}\exp(H_L+\sum X_i)\) and \(F'_L\) for \(G\), there is a constant \(c\) with
+\[
+                \sup_X|F_L(X)-F'_L(X)-c|\le C/L .                  \tag{I1}
+\]
+It is enough here to use sides divisible by any fixed common multiple of all periods.
+
+\subsection{Replacing one block without selecting a phase}\label{i2}
+
+Fix a cubical block \(D\) whose side respects the common periods. Tile the \(L\)-torus by copies of \(D\), using multiples of its side. Fix a dense countable set \(X_j,\ j\ge1\), of small field patterns on the entire block and \(X_0=0\). Let \(t_j\) be independent uniform numbers in \([0,1]\), shared as parameters by all blocks. Given \(t\), sample the blocks independently with probabilities
+\[
+              p_j(t)=2^{-j-1}t_j,\quad j\ge1,\qquad
+              p_0=1-\sum_{j\ge1}p_j .
+\]
+Use \(f_L(t)\) for the mean of \(F_L-F'_L-c\) over this sampling. By (I1) it is bounded by \(C/L\). At fixed other coordinates it is polynomial in \(t_j\), since there are finitely many blocks and the law of each is affine in that coordinate. Differentiate the product of the block laws. All distinguished blocks have the same expectation by translation through full blocks. Thus
+\[
+ \frac{\partial f_L}{\partial t_j}
+   =\frac{2^{-j-1}}{|D|}\,
+      {\mathbb E}_{\rm outside\mid t}\left[
+      \log\frac{Z_H(X_j)}{Z_H(0)}
+        -\log\frac{Z_G(X_j)}{Z_G(0)}\right] .                        \tag{I2}
+\]
+Here the field outside one fixed block is held the same for each of the four partition functions. The normalization is the number of blocks divided by the number of sites.
+
+Define \(A_L(X)\) as the right-hand expectation in brackets, averaged also over \emph{all} the \(t\)'s, with the distinguished block treated as a free argument \(X\). Crucially the averaged outside law is the same for every test value. Integrating (I2) over the unit interval for \(t_j\) gives
+\[
+                    |A_L(X_j)|\le 2^{j+1}|D|\,2C/L .
+\]
+No limit of a derivative of a thermodynamic pressure is used. Infinite sums in this construction can equivalently be truncated, assigning the tail to zero, then passed to the limit at each finite \(L\) by the uniform tail bound on the probability of drawing one of the omitted indices. By the norm inequality of Section~\ref{i1} the functions are equi-Lipschitz on Hermitian arguments in the sum of the site norms. Hence \(A_L(X)\to0\) throughout the small ball.
+
+\subsection{From weak fields to strong fields in the one block}\label{i3}
+
+We record the trace estimate needed for the two limiting arguments. For square matrices \(B_i\),
+\[
+        |{\rm Tr}\prod_i B_i|\le\prod_i\|B_i\|_{p_i},
+          \qquad \sum_i1/p_i=1,\quad 1\le p_i\le\infty ,
+\]
+with Schatten norms. Here is a direct verification. The absolute trace is at most the sum of singular values by singular value decomposition. Products of the top \(k\) singular values of a product are bounded by the product of the corresponding top-\(k\) products of the factors, by taking operator norms on the \(k\)-th exterior power. For invertible matrices take logarithms. The ordered partial-sum inequalities imply the sum of \((x-a)_+\) for the first log list is bounded by that for the second, by maximizing the partial sum minus \(ka\) over \(k\) including zero. Integrate against \(e^a da\) to compare sums of exponentials. This yields the bound by the sum of the pointwise products of ordered singular values. Scalar Hölder follows by normalizing the lists and using the weighted arithmetic-geometric mean, with suprema taken out first. Continuity removes invertibility. In particular for \(s_i\ge0,\sum s_i=1\), factors \(e^{s_i K}\) with \(K\) Hermitian cost together just \({\rm Tr}e^K\) while insertions cost operator norms.
+
+Fix any complex Hermitian field pattern \(X\) on \(D\) and write \(Y=\sum_{x\in D} X_x\) as an operator. At any real center \(a\) in the scalar multiplier, put the full background including \(aY\) into \(K\). Expansion in the additional variable \(z\) gives
+\[
+ \left|\frac{{\rm Tr}e^{K+zY}}{{\rm Tr}e^K}-1\right|
+                     \le e^{|z|\|Y\|}-1 .                            \tag{I3}
+\]
+Indeed the order-\(n\) term integrates products of \(n\) insertions separated by \(e^{s_iK}\) over the ordered simplex of volume \(1/n!\), by iteration of the exponential integral equation. Use the trace bound above. Thus on disks of radius \(\log(3/2)/\|Y\|\) about real centers the logarithm increment has an analytic branch uniformly bounded by \(\log 2\), via its series around 1. The direction zero is trivial. These branches agree along the real axis with the real logarithm. All bounds are independent of volume and the sampled exterior.
+
+It follows that \(A_L(aX)\to0\) for every fixed real \(a\). For detail, along a finite segment use a finite chain of overlapping half-radius disks with centers on that segment. The logarithms relative to zero are uniformly bounded there by (I3) and the real-line norm bound. Any subsequence has a further subsequence with Taylor coefficients converging at the finitely many centers, by the circle coefficient estimates and diagonal extraction. On smaller disks the Taylor tails converge uniformly by the geometric bound. The first analytic limit is zero on a real interval, hence identically zero by its series. Overlap propagates zero through the chain. This proves convergence of the whole sequence. In particular any two arbitrarily strong fixed field patterns on \(D\) have vanishing difference between their \emph{averaged log ratios} for the two interactions.
+
+\subsection{Pinning a block uniformly in the exterior}\label{i4}
+
+Take any product unit vector \(v=\bigotimes_{x\in D} v_x\). On the block put \(P_v=\sum_x (|v_x\rangle\langle v_x|-I)_x\). Its unique zero eigenvector up to scalars is \(v\), and the rest of the spectrum is at most \(-1\). Write the exponent as \(K_{\rm out}+aP_v+C_D\), with \(C_D\) the sum of all interaction terms meeting \(D\), \(\|C_D\|\le b_D\) uniformly. The sampled field outside is included in \(K_{\rm out}\). Then, uniformly in volume and that field,
+\[
+ \log {\rm Tr}\exp(K_{\rm out}+aP_v+C_D)
+     = \log {\rm Tr}_{\rm out}\exp(K_{\rm out}+\langle v|C_D|v\rangle)+o_{a\to\infty}(1).
+ \tag{I4}
+\]
+To see this, divide partition functions by \({\rm Tr}_{\rm out}e^{K_{\rm out}}\) and expand in \(C_D\). The \(n\)-th term is bounded by \(\dim(\mathcal H_D)b_D^n/n!\) using the trace estimate of Section~\ref{i3} with the separate block propagators bounded by one. Replace each block propagator \(e^{s_i aP_v}\) by \(|v\rangle\langle v|\). The absolute integrand difference after normalization is at most \(\dim(\mathcal H_D)b_D^n\sum_i e^{-s_i a}\) by telescoping. For each fixed order its integral tends to zero since the simplex faces have measure zero. The case \(n=0\) uses \(s_0=1\). The summable tail gives uniform convergence. The projected series equals the right side before taking logs. Its normalized value is at least \(e^{-b_D}\) by Section~\ref{i1}, proving the logarithmic version. In particular the order of the volume and pinning limits is harmless.
+
+Now vary the product vector just at a site in \(D\) farther from the boundary than the interaction ranges. Let \(v,w\) be the two choices. For \(H\) the difference of projected external operators is a scalar, exactly
+\[
+ d_H(v,w)=\sum_{Y\ni x}
+       \big(\langle v|H_Y|v\rangle-\langle w|H_Y|w\rangle\big)
+\]
+because every affected term is wholly inside. The same holds for \(G\). Subtract the two tests in Section~\ref{i3} with arguments \(aP_v,aP_w\), first let \(L\to\infty\) and then \(a\to\infty\). By (I4) the remaining numbers are independent of the exterior sample, giving \(d_H(v,w)=d_G(v,w)\).
+
+Choose a large enough block for each position in a common period. All neighboring product vectors were arbitrary. On any sufficiently large compatible torus the expectation of \(H_L-G_L\) on a product of pure states is thus invariant under changing each factor separately. It is constant. Rank-one projectors span the Hermitian matrices by polarization (use sums of two basis vectors with relative phases 1 and \(i\)), and their products span the whole Hermitian space. Subtracting that constant times identity gives zero. Finally the scalar per site is the normalized trace difference per site, fixed for all large compatible tori by periodicity. Equal absolute pressure forces it to vanish. 
+\end{proof}
+
+The conclusion identifies the physical Hamiltonian. Redistribution of terms summing to zero cannot be detected in this way. Real symmetric probes alone do not suffice. For the one-site Pauli $Y$, the interaction $\sum_i Y_i$ and its complex conjugate have equal traces of the exponential under every real symmetric field by conjugation, yet their difference is nonscalar. Theorem~\ref{F} recovers data that a decision algorithm already receives as input. It supplies no general storage test.
+

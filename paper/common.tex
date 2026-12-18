@@ -1,0 +1,81 @@
+
+\section{Local contacts and a measurement test for loss}\label{common}
+Two issues recur throughout. A common bath must exist, and discarding the coherences of the Gibbs state can make a converse invalid. We give the comparisons once.
+
+\begin{lem}[Intersection and local directions]\label{contact}
+For a commuting center of bounded incidence and term norms on a bounded-degree word graph of polynomial growth, with uniformly bounded supports in that graph and bounded ordinary length per step at fixed input, sufficiently small arbitrary perturbations of fixed word range admit an exponentially local contact satisfying \eqref{floor}. A fixed-support direction $A$ of bounded norm has bounded right multiplication on the Gibbs norm. Sums of commutator squares for such directions with bounded congestion are bounded by $C\mathcal G_\sigma$. Constants in the short-time norm test use only the indicated local bounds.
+\end{lem}
+\begin{proof}
+Group changes by an incident site with total norm there at most $\epsilon$. Let $J_0$ bound the sum of center norms meeting one enlarged insertion support. The following scale comparison applies also to arbitrary small finite-patch Hermitian \(V\) without the field restriction. For a bounded local matrix \(A\), \(e^{tH'}A e^{-tH'}\) for \(|t|\le\beta/2\) has a norm-convergent expansion in balls with exponential tails, uniformly in size for the reduction. To see this, conjugate the evolution first by the ideal exponential in the interaction picture. The nested commutator series then uses the \(V_x\)'s conjugated by \(H\) at intermediate times, followed by the final ideal conjugation. Moving that last conjugation through the brackets leaves ideal conjugates of the original \(A\) and insertions at times of absolute value at most \(\beta\). Their norms are bounded by \(C_A\) and \(\epsilon e^{2\beta J_0}\) respectively, with bounded enlarged supports. A nonzero bracket needs the next support to meet the current union. For fixed initial support it has at most \(C_7(j+1)\) choices at step \(j+1\). The ordered integration cancels the factorial, leaving a geometric bound \(C_A(2\beta C_7\epsilon e^{2\beta J_0})^j\). Use the supports of onsite and single-bundle operators for \(C_7\). Larger fixed initial supports can also be handled by a polynomial in \(j\) times a geometric bound, or by products. Word balls at distance \(j\) have ordinary radius \(O_n(j+1)\).
+
+Thus right multiplication by any bounded fixed-support \(A\) has bounded norm in \(\|\cdot\|_\sigma\), by bounding \(\sigma^{-1/2}A\sigma^{1/2}\). Expand one bundle matrix in products on its bounded set of physical sites and telescope commutators. Left multiplication costs the operator norm, right multiplication the preceding constant. Each physical site is used boundedly often.  Equivalently one can charge the fixed products only at that final step. There is no bound here on multiplying operators on an unbounded component.
+
+We construct a contact throughout this ball. Put \(H'=H+V\). For each onsite unit \(M\) of a matrix-unit basis take jumps \(M,J'=\sqrt\sigma M^\dagger\sigma^{-1/2}\). With \(Q=M^\dagger M+J'^\dagger J'\), add the state-picture Hamiltonian term \(-i[B,\cdot]\) where
+\[
+                         B=\tfrac i2\tanh(\beta\,{\rm ad}_{H'}/4)\,Q .
+\]
+The two gains on \(\sigma\) sum to \(\sqrt\sigma Q\sqrt\sigma\). In a basis with \(\sqrt\sigma\) eigenvalues \(s_i\), subtraction of the anticommutators leaves \(-(s_i-s_j)^2 Q_{ij}/2\), canceled by the commutator since \(B_{ij}=i(s_j-s_i)Q_{ij}/(2(s_i+s_j))\). Applying the observable generator to \(O^\dagger O\) and subtracting the two differentiated factors gives exactly the jump commutator squares. Stationarity and the \(M\)'s give the floor.
+
+The preceding expansion gives exponentially accurate local approximants to both jumps and hence to the anticommutator coefficient.
+
+For the real-time part one can avoid any assumption about spectral resolution. The scalar identity used here is
+\[
+ \tanh(\beta u/4)=\frac4\beta
+             \int_0^\infty\frac{\sin(tu)}{\sinh(2\pi t/\beta)}\,dt .
+\]
+For a verification integrate \(e^{izv}/\sinh z\) on a rectangle of height \(i\pi\), with \(v=\beta u/(2\pi)\), indenting both boundary poles into the strip. The vertical sides vanish at large real part, and the two horizontal principal values add with factor \(1+e^{-\pi v}\). The two clockwise semicircles contribute \(-i\pi(1-e^{-\pi v})\). Taking the odd part and rescaling gives the formula, including \(v=0\).
+
+For a local matrix on \(X\), real-time conjugation up to time \(t\) has error at most \(C\|A\||X| e^{v_0|t|-\nu l}\) on enlarging support by distance \(l\). For detail, take the supremum of \(\|[\tau_t(A_X),B]\|/\|A_X\|\) over matrices on \(X\) against a unitary outside the enlargement. Differentiate, using just Hamiltonian terms meeting \(X\) in \([H',A_X]\). Jacobi gives a homogeneous commutator with the time-evolved sum of those terms, removed by a unitary, and the integral of the analogous suprema for their supports weighted by twice their norms. Iteration lists chains to the exterior with length at least \(l/\text{range}\), weight bounded at order \(k\) by \(2|X| C^k |t|^k/k!\). An exponential weight in length gives the asserted bound. Averaging over exterior unitaries gives the support approximation. Apply this to differences of successive approximants of \(Q\). Large starting radii already have exponentially small norm. For radii below half the target and times up to a small multiple of the target use the real-time estimate, taking its geometric mean near zero with the derivative bound \(C|X||t|\|A_X\|\) for the sine. This is integrable against the kernel, also for the large starting radii using the trivial norm bound in place of the spatial estimate. Longer times use exponential decay of the kernel. Thus \(B\) has exponential approximants too. Telescoping the dissipators and Hamiltonian terms gives the required cb tails, since the cb norm of left-right multiplication is at most the product of the norms. At fixed input word exponential tails imply ordinary exponential tails. This contact belongs to both conventions. The proofs of the two verdicts allow much more general contacts than this witness.
+\end{proof}
+\begin{lem}[A single measurement for the true state]\label{measure}
+Suppose $\sum_M W_M=\sigma$ with $W_M\ge0$. For each $M$ let $\Delta_M$ be a unital completely positive map with commuting range commuting also with $W_M$. If, for every Hermitian contraction,
+\[
+ \sum_M\|O-\Delta_M O\|_{W_M}^2\le L^p\mathcal G_\sigma(O)+o(1)
+\]
+uniformly, then the memory has loss. The same holds if one first reduces a reader by a unital completely positive map to a tensor factor with the actual reduced marginal, at squared error and reduced gradient each bounded by a polynomial times the original gradient.
+\end{lem}
+\begin{proof}
+To get one channel in the original experiment, take \(K_M=\sqrt{W_M}\sigma^{-1/2}\) and
+\[
+                     \mathcal B(O)=\sum_M K_M^\dagger
+                                             (\Delta_M O)K_M .
+\]
+This is unital and entanglement breaking on states, since each commutative-range map factors through a finite classical algebra. Stack the \(K_M\)'s into an isometry. Apply its adjoint to the column \(\sqrt{W_M}O-(\Delta_M O)\sqrt{W_M}\). By commutation of the outputs and Hermiticity the squared Hilbert--Schmidt cost is bounded by the hypothesis, yielding
+\[
+            \|\sqrt\sigma O-\mathcal B(O)\sqrt\sigma\|_2^2
+                            \le L^{p}\mathcal G_\sigma(O)+o(1).
+\]
+For Hermitian \(O,B\), \(\|O-B\|_\sigma^2\le 2\|\sqrt\sigma O-B\sqrt\sigma\|_2^2\). Add the \(ij\) error and conjugated \(ji\) error in an eigenbasis of \(\sqrt\sigma\) and use the squared sum of the two eigenvalues to bound the sum of their squares. Thus the comparison really controls the original Gibbs norm.
+
+Propagate the three readout Paulis backwards from any time \(t\). Their images remain Hermitian contractions. Integrating the floor in backward elapsed time gives an intermediate time with summed gradient at most \(3/(c_0 t)\). Insert the single channel \(\mathcal B_*\) there. The joint state's material marginal is \(\sigma\) by the thermal mean and stationarity. Each correlation changes by \(O((L^{p}/t)^{1/2})+o(1)\) by Cauchy--Schwarz and the preceding estimate. The resulting state is separable across the reference and material, hence after reading has Bell overlap at most \(1/2\), by the product pure-state bound and convexity. This proves loss for every \(t\ge L^{p+2}\), increasing the exponent for constants if needed. There is no assumption of rapid classical equilibration.
+
+For the reduction, lift the measured observable back by identity on discarded factors. Its norm error on this last step is exactly the reduced error. The triangle inequality combines the polynomial costs. The composite in the state picture factors through a measurement, since it traces out the discarded factors, measures, and then applies a channel. This changes only the polynomial in the preceding bound.
+\end{proof}
+\begin{lem}[Conditional pinching and tracial comparison]\label{competitor}
+Consider a block diagonal weight $W$ for a projective measurement, followed within its blocks by measurements preserving the conditional weights. On remaining tensor components suppose the weight is a product with condition numbers at most $\kappa$. Pinching each component in a rank-one eigenbasis costs, in squared weighted norm, at most $\kappa$ times a constant times the sum of individual slot commutator squares in the block. One may sum over disjoint earlier blocks with different component choices if each charged slot direction commutes with the earlier block projectors on which it is used.
+\end{lem}
+\begin{proof}
+
+If $\Pi O=\sum_a P_aOP_a$ with $[W,P_a]=0$, the blocks $P_aOP_b$ are orthogonal for $\langle A,B\rangle_W=\tr W A^\dagger B$. Thus $2\|O-\Pi O\|_W^2=\sum_a\|[P_a,O]\|_W^2$. Commuting orthogonal projections lose at most the sum of the separate squared losses, by simultaneous diagonalization. Successive conditional measurements instead give nested ranges and the losses telescope. In particular if $P_i$ are the preceding blocks where $X$ is used,
+\[
+ \sum_i\|[X,P_i O P_i]\|_W^2
+ =\sum_i\|P_i[X,O]P_i\|_W^2\le\|[X,O]\|_W^2.
+\]
+This applies to any subset of those blocks. If a self-adjoint unitary $X$ merely permutes the measured projections of $\Delta_1$, covariance gives
+\[
+ [X,\Delta_1(O)]=\Delta_1(XOX-O)X.
+\]
+Indeed $X\Delta_1(O)X=\Delta_1(XOX)$. Right multiplication here costs at most $\|\sigma^{-1/2}X\sigma^{1/2}\|$ for the physical Gibbs weight. This identity covers row-sign pinchings that a Pauli permutes.
+
+In one remaining block write $W=W_c\otimes W_r$ and $W^0=I_c\otimes W_r$. Let $\Pi_c$ be the weighted component pinching and $T_c$ tracial averaging on it. For $a I\le W_c\le b I$,
+\[
+\begin{aligned}
+ a\|D\|_{W^0}^2&\le\|D\|_W^2\le b\|D\|_{W^0}^2,\\
+ \|O-\Pi_c O\|_W^2&\le\|O-T_c O\|_W^2
+ \le b\|O-T_c O\|_{W^0}^2\\
+ &\le (b/a) C\sum_{j\in c,\mu}\|[M_{j\mu},O]\|_W^2 .
+\end{aligned}
+\]
+The competitor avoids the component and belongs to the pinching range. In $W^0$ the one-slot tracial projections commute. Their separate losses are bounded by averaging $\|O-UOU^\dagger\|_{W^0}^2$ over slot unitaries, then expanding $U$ in the fixed matrix basis. Here $C$ uses only slot dimensions. With $\kappa^{-1} I\le W_c\le\kappa I$ this gives the frequently useful $\kappa^2$ bound. The same proof gives the cost of projecting onto operators avoiding the component when the projection itself is the weighted conditional average. Products of components use the sum of costs. Irregular blocks of total mass $\epsilon$ cost at most $4\epsilon$ on contractions.
+\end{proof}
+

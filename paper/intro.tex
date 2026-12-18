@@ -1,0 +1,107 @@
+\clearpage
+\section{Three ways to test a memory}\label{intro}
+
+Consider a specification for a crystal. An algorithm sees the specification and an error budget. Its customer guarantees that every allowed realization gives the same answer to the storage test. Can the algorithm exploit that guarantee? One might try computing a lifetime on larger and larger samples. Even if that succeeds at each finite size, the guarantee gives no size at which the trend must be visible.
+
+There is another use of the guarantee. We can manufacture an instance on paper, choosing our own field inside the budget. If that field selects one ordered phase, ordinary partition functions on finite boxes can tell us which phase won. The question is then whether the winning phase supports two complementary observables of a qubit. The two lower bounds show different ways this strategy can fail.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\a in {0/Ordered color,5/Protected sign,10/Winding class}{
+ \node[font=\small\bfseries] at (\x,3.1){\a};
+ \draw[->,black!65] (\x-1.93,.4) -- (\x+1.95,.4);
+ \draw[->,black!65] (\x-1.78,.25)--(\x-1.78,2.68);
+}
+\draw[black!40,dotted] (0,.43)--(0,2.55);
+\foreach \x in {5,10}{\draw[black!40,dotted] (\x,.43)--(\x,1.81);}
+\draw[sea,very thick] (-1.53,.74)--(1.57,2.45);
+\draw[rust,very thick] (-1.53,2.45)--(1.57,.74);
+\node[sea] at (1.76,2.52){$+$};
+\node[rust] at (1.76,.8){$-$};
+\draw[rust,line width=2.8pt] (3.47,1.6)--(6.57,1.6);
+\draw[sea,densely dashed,line width=1.4pt] (3.47,1.6)--(6.57,1.6);
+\node at (5,2.19){failed test};
+\draw[sea,thick] (8.47,1.52)--(11.57,1.52);
+\draw[rust,thick,dashed] (8.47,1.69)--(11.57,1.69);
+\node at (10,2.19){$O(e^{-cL})$};
+\node at (0,-.04){uniform field};
+\node at (5,-.04){allowed disorder};
+\node at (10,-.04){weak field};
+\node[sea] at (0,-.65){select a phase};
+\node[sea] at (5,-.65){test a parity};
+\node[sea] at (10,-.65){sweep a membrane};
+\end{tikzpicture}
+\caption{The vertical axes show pressure, sign weight and event probability, respectively. Left, supporting lines at coexistence. Center, equal weights after summing the free parity on a failed picture. Right, a repaired winding event under the ideal law (solid) and under perturbation (dashed). The exaggerated gap denotes an additive error uniform over events.}\label{fig}
+\end{figure}
+
+\subsection{The experiment}\label{experiment}
+The center is a translation-invariant list of finite-range commuting Hermitian terms on $(\mathbb Z/L\mathbb Z)^d$, with finite-dimensional cells. The range is fixed per instance. Write $N=L^d$. Fix inverse temperature $\beta>0$ and a rational fidelity threshold $1/2<f_*<1$. On the full onsite ball one may independently change coefficients of listed occurrences and add arbitrary onsite Hermitians. The norm budget for the sum $V$ of changes is
+\[
+ \max_x\sum_{Y\ni x}\|V_Y\|\le r.
+\]
+The sum counts occurrences. All realizations are allowed, including size-dependent disorder. The center commutes even on excited sectors. The changes can break commutation.
+
+Set $H'=H+V$, $\sigma=e^{-\beta H'}/\tr e^{-\beta H'}$. Send half of a normalized Bell pair through a channel $E$ with $E(I/2)=\sigma$, then the contact and a recovery channel. Fidelity $F$ means overlap with the original Bell projector. A contact has unital completely positive Markov propagation on observables, possibly time-dependent, with $\mathcal L_t^*(\sigma)=0$. Its local pieces, extended by identity, have summed completely bounded norms for ordinary diameters at least $a$ bounded by $CN g(a)$, with $g(0)<\infty$ and $g$ decreasing faster than every power. We specify exponential tails when claiming exponential times. The loss test imposes in addition the floor
+\begin{equation}\label{floor}
+ -2\Re\tr\sigma O^\dagger\mathcal L_t(O)\ge c_0\mathcal G_\sigma(O),\qquad
+ \mathcal G_W(O)=\sum_{x,j}\|[M_{xj},O]\|_W^2,\quad
+ \|A\|_W^2=\tr W A^\dagger A .
+\end{equation}
+Here $c_0>0$ and the $M_{xj}$ form a complete Hilbert--Schmidt orthonormal matrix basis at each site. Bounds are uniform in size and time. The loss arguments need only stationarity and the floor.
+
+\emph{Storage} means that thermal writing and reading, chosen for the realization, give $F>f_*$ through every polynomial horizon for every such contact without requiring the floor, on all sufficiently large tori. \emph{Loss} means $F\le 1/2+o(1)$ from a polynomial time on for every thermal writer, reader and contact with the floor. Time powers and size cutoffs may depend on the input and contact bounds. Our uniform estimates allow the realization to vary with $L$. A robust promise requires storage everywhere in the ball or loss everywhere in it. The algorithm must separate these sets. It need give no certificate of membership. There are contacts meeting both tests at every probe and throughout the balls used in the reductions (Lemma~\ref{contact}). Polynomial loss matters here because a later loss could coexist with storage through all polynomial horizons.
+
+\subsection{Results}
+
+In four dimensions let the template class consist of the presented lists of Section~\ref{o2}. Bits of an ordered color control which copy of a doubled face code carries the cube checks. A cell can be shared across several physical sites. The design inverse temperature can be common to the class or supplied with the presentation. Lemma~\ref{inclusion} raises it until the tests pass for the examples.
+\begin{mainthm}[Ordered switches]\label{A}
+Take a rational design inverse temperature $\beta$ at which the presentation passes the applicable tests (O2)--(O5) on dimensionless rewards in $-\beta H$. One total algorithm separates the robust promises for any rational $r>0$ and any allowed set containing the translation-invariant order-bit fields within budget, independently adjustable by bit and share. This includes the full onsite ball. Both robust answers occur on small full balls.
+\end{mainthm}
+The lower bounds use an undecidable halting set on unary inputs. All the strength and incidence choices precede the input. Only displacements vary.
+\begin{mainthm}[Winding switches]\label{B}
+For each fixed $d\ge5$ there exist a finite site space, an incidence bound, an integer $\beta>0$, a rational $r>0$ and a computable family of translation-invariant, jointly satisfiable commuting projector lists such that throughout the full onsite ball nonhalting gives $F=1-o(1)$ through every polynomial horizon and halting gives loss. One can include arbitrary further Hermitian terms of any preassigned bounded word range with the radius chosen for that range.
+\end{mainthm}
+The third result concerns the actual listed commuting tables. A coefficient change of a controlled projector acts on that projector as a whole.
+\begin{mainthm}[Sign-blind disorder]\label{C}
+For each fixed sharing length $k\ge1$ and word radius $b\ge1$ there is a computable four-dimensional family of normalized rational commuting tables, with fixed site space, incidence bound, positive integer $\beta$ and positive dyadic radius, for which nonhalting gives storage and halting gives loss throughout the ball of Section~\ref{b1.1}. This includes independent coefficient errors, fields diagonal in a fixed basis on one protected share per bundle, arbitrary onsite matrices on the remaining shares and the indicated patch algebra. For exponential tails storage holds through $\exp(c_n L)$ with $c_n>0$. An arbitrarily weak uniform field on the order spins of all shares gives loss on the nonhalting inputs.
+\end{mainthm}
+
+Thus even a partial algorithm halting on the promise is impossible in the last two settings. The input can be generated without running the computation. Neither comparison varies just dimension while holding the rest of the experiment fixed. In particular Theorem~\ref{A} does not give a procedure for all four-dimensional lists.
+
+\subsection{How the switch reaches the qubit}
+Consider a classical label attached to a quantum memory. If a decoder can read the label, ignorance of the label before writing need not hurt the memory. Trouble comes from two histories with identical final labels but different actions on the qubit. The winding construction makes this ambiguity testable in homology. A sheet of Pauli errors with a boundary leaves a detectable trace along that boundary. A sheet wrapping two periodic directions can have no boundary and still change the qubit. The question is whether a succession of cheap moves can draw such a sheet and return the classical registers to their starting values.
+
+In the higher-dimensional example, classical bits live on edges of slices. After repairing local defects one can sum these bits around each coordinate circle modulo two. These sums are the winding labels. Consistency equations on neighboring slices allow a finite picture of a computation. A complete picture permits a closed sequence of local changes with a nontrivial sheet. On a nonhalting input the decoder can instead transport its choice of correction along local moves consistently, except on a set of thermally improbable labels. The proof has to control both the probability of bad labels and the cost of intermediate steps in a closed sequence.
+
+In four dimensions the ordered examples work differently. A connected region of one color supports the checks needed to protect two incompatible observables. In the other color the checks accessible away from defects can be read simultaneously in single-site bases. It takes a bound on the \emph{number of sites} reachable through exceptional regions to turn that observation into polynomial loss. Bounding just the diameter would allow too many sites. On the sign-blind family a complete computation favors the losing color. On a failed picture summing one freely occurring sign removes the preference. A field on every share can bypass this computation altogether.
+
+\paragraph{Reading guide.}
+Section~\ref{prior} locates these tests among other notions of stability. Sections~\ref{common} and~\ref{tiles} give the two reusable arguments. For the topological mechanism read Sections~\ref{w3}, \ref{w5} and~\ref{w8}, then the change of dimension in Section~\ref{w11}. For the algorithm read the local tests and Section~\ref{o7.4}. One can use the contour estimates as a statement about supporting slopes and the number of sites reachable through minority colors. For the effect of the choice of basis compare Sections~\ref{b3.3} and~\ref{b11}. For other four-dimensional tests see Sections~\ref{r1} and~\ref{p1}. Section~\ref{pressure} asks what a collection of pressure measurements identifies. Equation prefixes W, O and S distinguish the winding, ordered and sign-blind arguments, and R, P and I denote rows, Pauli lists and identification. Symbols local to a construction are reset there.
+\begin{landscape}\pdfpageattr{/Rotate 90}
+\begin{table}[p]
+\centering
+\begin{minipage}{\dimexpr19.75cm+6\tabcolsep\relax}
+\captionsetup{margin=0pt,justification=raggedright,singlelinecheck=false}
+\caption{The robust promise by dimension and allowed errors. All lower bounds concern single computable families. General commuting lists include the displayed subfamilies.}
+\renewcommand{\arraystretch}{1.28}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{6cm}@{}}
+\toprule
+Dimension & Centers & Allowed ball & Decision on the promise\\
+\midrule
+4 & Ordered templates at a rational design $\beta$ & Any set containing uniform order-bit fields adjustable by bit and share, including the full ball & Decidable at every supplied rational radius $r>0$ (A)\\
+4 & One family of commuting tables per $k,b\ge1$ & One sign-blind share per bundle, $k-1$ unrestricted shares, coefficient errors and the patch algebra of Section~\ref{b1.1} & Undecidable at a fixed radius (C)\\
+4 & Winding rows with optional ordered register & Full onsite and coefficient ball & Decidable for any $\beta$ at or above the computable design bound (D)\\
+4 & Binary Pauli penalties, frustration allowed & Full onsite and coefficient ball & Decidable for $\beta\ge\beta_0(H,r)$ (E)\\
+4 & All commuting lists & Full onsite and coefficient ball & \textbf{Open}\\
+5, 6, 7 & One family per dimension & Small full ball, also at preassigned word range & Undecidable at a fixed radius (B), using split boxes in five dimensions\\
+8 & One family & Same choices & Undecidable at a fixed radius (B), using six-dimensional codes\\
+9 and above & One family per dimension & Same choices, including couplings between layers & Undecidable at a fixed radius (B), by stacking the eight-dimensional construction\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\small\raggedright
+All tests use thermal writes. In A the presentation must pass the applicable tests (O2)--(O5) on dimensionless rewards at $\beta$, which may be common or supplied. Lemma~\ref{inclusion} raises $\beta$ until the examples pass. The bound depends on the stencil in D and on both the list and the radius in E. A, D and E allow any rational $r>0$. B and C fix $\beta$ and a small radius before the input, after choosing the word range. In C, $k$ is the sharing length and $b$ the patch radius. A long input bond counts as one step and has finite physical length at fixed input.
+\end{minipage}
+\end{table}
+\end{landscape}\pdfpageattr{}
